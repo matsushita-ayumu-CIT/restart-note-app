@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>就活リスタートAI — 感情整理から再挑戦まで</title>
-  
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -27,7 +27,6 @@
             'slide-up': 'slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
             'pop-card': 'popCard 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
             'pulse-subtle': 'pulseSubtle 2s infinite ease-in-out',
-            'shimmer': 'shimmer 2s infinite linear',
           },
           keyframes: {
             fadeIn: {
@@ -46,10 +45,6 @@
               '0%, 100%': { transform: 'scale(1)', opacity: 0.95 },
               '50%': { transform: 'scale(1.03)', opacity: 1 },
             },
-            shimmer: {
-              '0%': { backgroundPosition: '-200% 0' },
-              '100%': { backgroundPosition: '200% 0' },
-            }
           }
         }
       }
@@ -57,6 +52,23 @@
   </script>
 
   <style>
+    :root {
+      --theme-app-bg: #FAF6F0;
+      --theme-header-bg: rgba(255, 251, 247, 0.92);
+      --theme-footer-bg: rgba(255, 251, 247, 0.95);
+      --theme-border: #FED7AA;
+      --theme-accent: #F97316;
+      --theme-accent-dark: #EA580C;
+      --theme-accent-text: #C2410C;
+      --theme-accent-shadow: rgba(249, 115, 22, 0.28);
+      --theme-grad-from: #F59E0B;
+      --theme-grad-to: #F97316;
+      --theme-ai-border: #FFEDD5;
+      --theme-input-bg: #FEF3E8;
+      --theme-ambient-top: rgba(245, 158, 11, 0.18);
+      --theme-ambient-bottom: rgba(249, 115, 22, 0.16);
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -70,11 +82,11 @@
         height: 870px;
         max-height: calc(100vh - 16px);
         border-radius: 46px;
-        box-shadow: 
+        box-shadow:
           0 0 0 10px #1e293b,
           0 0 0 12px #334155,
           0 25px 60px -15px rgba(0, 0, 0, 0.65),
-          0 0 60px rgba(99, 102, 241, 0.15);
+          0 0 60px var(--theme-ambient-top);
       }
     }
 
@@ -82,9 +94,46 @@
     .bubble-ai { border-radius: 18px 18px 18px 4px; }
     .bubble-user { border-radius: 18px 18px 4px 18px; }
 
-    /* Dynamic Transitions */
-    .theme-transition {
-      transition: background-color 0.5s ease, border-color 0.5s ease, color 0.3s ease;
+    /* Theme-driven surfaces */
+    .themed-app-bg {
+      background-color: var(--theme-app-bg);
+    }
+    .themed-header {
+      background-color: var(--theme-header-bg);
+      border-color: var(--theme-border);
+    }
+    .themed-footer {
+      background-color: var(--theme-footer-bg);
+      border-color: var(--theme-border);
+    }
+    .themed-gradient {
+      background: linear-gradient(135deg, var(--theme-grad-from), var(--theme-grad-to));
+    }
+    .themed-avatar-shadow {
+      box-shadow: 0 4px 12px var(--theme-accent-shadow);
+    }
+    .themed-send-btn {
+      background-color: var(--theme-accent);
+      box-shadow: 0 4px 12px var(--theme-accent-shadow);
+    }
+    .themed-send-btn:hover:not(:disabled) {
+      background-color: var(--theme-accent-dark);
+    }
+    .themed-ai-bubble {
+      background-color: #ffffff;
+      border: 1px solid var(--theme-ai-border);
+    }
+    .themed-user-bubble {
+      background: linear-gradient(135deg, var(--theme-grad-from), var(--theme-grad-to));
+      box-shadow: 0 4px 12px var(--theme-accent-shadow);
+    }
+    .themed-input {
+      background-color: var(--theme-input-bg);
+      border-color: transparent;
+    }
+    .themed-input:focus {
+      background-color: #ffffff;
+      border-color: var(--theme-accent);
     }
 
     /* Typing Bounce */
@@ -95,149 +144,81 @@
       0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
       40% { transform: scale(1); opacity: 1; }
     }
-
-    /* Selected trigger animation */
-    .chip-selected-animate {
-      transform: scale(0.96);
-      background-color: #ea580c !important;
-      color: #ffffff !important;
-      border-color: #c2410c !important;
-      transition: all 0.25s ease-out;
-    }
-
-    /* Shimmer effect on active highlight */
-    .evidence-tag {
-      background: linear-gradient(90deg, #fef3c7 0%, #ffedd5 50%, #fef3c7 100%);
-      background-size: 200% 100%;
-    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-800 antialiased min-h-screen flex items-center justify-center p-0 sm:p-2 select-none">
 
   <!-- Desktop Ambient Background Elements -->
   <div class="fixed inset-0 overflow-hidden pointer-events-none hidden sm:block">
-    <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl"></div>
-    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-sky-500/10 rounded-full blur-3xl"></div>
+    <div id="ambientTopOrb" class="absolute -top-40 -left-40 w-96 h-96 rounded-full blur-3xl" style="background-color: var(--theme-ambient-top);"></div>
+    <div id="ambientBottomOrb" class="absolute -bottom-40 -right-40 w-96 h-96 rounded-full blur-3xl" style="background-color: var(--theme-ambient-bottom);"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl" style="background-color: var(--theme-ambient-top); opacity: 0.45;"></div>
   </div>
 
   <!-- Mobile Screen App Container -->
-  <div id="appRoot" class="mobile-device-frame relative w-full h-[100dvh] sm:h-[870px] bg-[#FAF8F5] theme-transition flex flex-col overflow-hidden shadow-2xl">
-    
+  <div id="appRoot" class="mobile-device-frame relative w-full h-[100dvh] sm:h-[870px] themed-app-bg flex flex-col overflow-hidden shadow-2xl">
+
     <!-- Dynamic Island / Speaker notch (visible on desktop) -->
     <div class="hidden sm:flex absolute top-3 left-1/2 -translate-x-1/2 w-28 h-5 bg-slate-900 rounded-full z-50 items-center justify-end px-3">
       <div class="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-700"></div>
     </div>
 
     <!-- ─── HEADER ─────────────────────────────────────────────────────────── -->
-    <header id="appHeader" class="pt-3 sm:pt-9 pb-2 px-3 bg-white/90 backdrop-blur-md border-b border-orange-100/80 theme-transition shrink-0 z-40">
-      
-      <!-- Top Row: App Title & Action Buttons -->
-      <div class="flex items-center justify-between mb-2">
-        <div class="flex items-center space-x-2">
+    <header id="appHeader" class="pt-3 sm:pt-9 pb-2.5 px-4 themed-header backdrop-blur-md border-b shrink-0 z-40">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-2.5">
           <!-- App Status Avatar -->
-          <div id="statusAvatar" class="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-orange-400 flex items-center justify-center text-white shadow-sm shadow-orange-300/50 shrink-0">
+          <div id="statusAvatar" class="w-9 h-9 rounded-full themed-gradient themed-avatar-shadow flex items-center justify-center text-white shrink-0">
             <svg class="w-4 h-4 fill-none stroke-current" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
             </svg>
           </div>
           <div>
-            <div class="flex items-center space-x-1.5">
-              <h1 class="text-xs sm:text-sm font-bold text-slate-800 tracking-tight">就活リスタートAI</h1>
-              <span id="phaseBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 whitespace-nowrap">
-                ① 感情受容
-              </span>
-            </div>
-            <p id="headerSubtitle" class="text-[10px] sm:text-[11px] text-slate-500 font-medium">絶望を受け止め、心をゆっくり休める</p>
+            <h1 class="text-sm font-bold text-slate-800 tracking-tight">就活リスタートAI</h1>
+            <p class="text-[11px] text-slate-500 font-medium">あなたの気持ちに寄り添う相談パートナー</p>
           </div>
         </div>
 
-        <!-- Header Buttons -->
-        <div class="flex items-center space-x-1 shrink-0">
-          <!-- Auto Demo Toggle Button (Play / Pause) -->
-          <button id="btnAutoDemo" title="フルストーリーを自動実演" class="flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 transition active:scale-95 shadow-xs">
-            <svg id="demoIcon" class="w-3 h-3 fill-current" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            <span id="demoBtnText">デモ再生</span>
-          </button>
-
-          <!-- Reset Chat Button -->
-          <button id="btnReset" title="最初からやり直す" class="flex items-center space-x-0.5 px-2 py-1 rounded-full text-[11px] font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition active:scale-95">
-            <svg class="w-3 h-3 fill-none stroke-current" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
-            </svg>
-            <span>リセット</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Point 1: Scenario Switcher Tabs (Pattern A vs Pattern B) -->
-      <div class="mb-2 p-1 bg-slate-100/90 rounded-xl flex items-center gap-1 border border-slate-200/60">
-        <button id="btnScenarioA" onclick="switchScenario('A')" class="flex-1 py-1 px-2 rounded-lg text-[10.5px] font-bold transition-all text-center flex items-center justify-center space-x-1 bg-white text-orange-700 shadow-xs border border-orange-200">
-          <span>🚨 パターンA: 第一志望・最終落ち</span>
-          <span class="text-[9px] font-normal text-rose-600 hidden sm:inline">(明後日B社面接)</span>
-        </button>
-        <button id="btnScenarioB" onclick="switchScenario('B')" class="flex-1 py-1 px-2 rounded-lg text-[10.5px] font-bold transition-all text-center flex items-center justify-center space-x-1 text-slate-600 hover:text-slate-800">
-          <span>☕ パターンB: 滑り止め・ES落ち</span>
-          <span class="text-[9px] font-normal text-slate-400 hidden sm:inline">(1週間余裕)</span>
-        </button>
-      </div>
-
-      <!-- Phase Progress Bar (3 Steps: ①感情受容 ➔ ②状況整理 ➔ ③再行動支援) -->
-      <div class="grid grid-cols-3 gap-1 px-0.5">
-        <!-- Step 1 -->
-        <button onclick="setPhase(1)" id="stepTab-1" class="group flex flex-col items-center py-1 px-1 rounded-xl transition-all duration-300 text-center bg-orange-50 border border-orange-300 text-orange-700 shadow-xs">
-          <div class="flex items-center space-x-1 text-[11px] font-bold">
-            <span id="tabBadge-1" class="w-3.5 h-3.5 rounded-full bg-orange-500 text-white flex items-center justify-center text-[9px]">1</span>
-            <span>感情受容</span>
-          </div>
-          <span class="text-[9px] text-orange-600/90 font-normal">絶望の傾聴・受容</span>
-        </button>
-
-        <!-- Step 2 -->
-        <button onclick="setPhase(2)" id="stepTab-2" class="group flex flex-col items-center py-1 px-1 rounded-xl transition-all duration-300 text-center bg-slate-50 border border-slate-200 text-slate-400 hover:bg-slate-100">
-          <div class="flex items-center space-x-1 text-[11px] font-bold">
-            <span id="tabBadge-2" class="w-3.5 h-3.5 rounded-full bg-slate-300 text-slate-600 flex items-center justify-center text-[9px]">2</span>
-            <span>状況整理</span>
-          </div>
-          <span class="text-[9px] text-slate-400 font-normal">直近トリアージ・敗因</span>
-        </button>
-
-        <!-- Step 3 -->
-        <button onclick="setPhase(3)" id="stepTab-3" class="group flex flex-col items-center py-1 px-1 rounded-xl transition-all duration-300 text-center bg-slate-50 border border-slate-200 text-slate-400 hover:bg-slate-100">
-          <div class="flex items-center space-x-1 text-[11px] font-bold">
-            <span id="tabBadge-3" class="w-3.5 h-3.5 rounded-full bg-slate-300 text-slate-600 flex items-center justify-center text-[9px]">3</span>
-            <span>再行動支援</span>
-          </div>
-          <span class="text-[9px] text-slate-400 font-normal">直近対策・求人推薦</span>
+        <!-- Reset Button -->
+        <button id="btnReset" type="button" title="最初からやり直す" class="flex items-center space-x-1 px-2.5 py-1.5 rounded-full text-[11px] font-medium text-slate-600 bg-white/80 hover:bg-white border border-slate-200/80 transition active:scale-95 shadow-2xs">
+          <svg class="w-3 h-3 fill-none stroke-current" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          <span>リセット</span>
         </button>
       </div>
 
       <!-- Rest Mode Banner (Hidden by default, shown during rest landing) -->
-      <div id="restModeBanner" class="hidden mt-2 p-2 bg-emerald-50 border border-emerald-200 rounded-xl text-center">
-        <div class="flex items-center justify-center space-x-1 text-emerald-800 text-[11px] font-bold">
+      <div id="restModeBanner" class="hidden mt-2.5 p-2.5 bg-emerald-50/95 border border-emerald-300 rounded-xl text-center shadow-xs">
+        <div class="flex items-center justify-center space-x-1 text-emerald-800 text-xs font-bold">
           <span>🌿</span>
-          <span>休養モード適用中（低負荷着地）</span>
+          <span>今日はゆっくりお休みください</span>
         </div>
-        <p class="text-[10px] text-emerald-700 mt-0.5">画面を閉じて体を休めよう。いつでも「リセット」でやり直せます。</p>
+        <p class="text-[10px] text-emerald-700 mt-1 leading-relaxed">
+          分析や対策は進めずにここで休みましょう。心が落ち着いたら、いつでも再開できます。
+        </p>
+      </div>
+
+      <!-- Session Complete Banner (Hidden by default, shown when roleplay ends) -->
+      <div id="sessionCompleteBanner" class="hidden mt-2.5 p-2 bg-emerald-50/95 border border-emerald-300 rounded-xl text-center shadow-xs animate-fade-in">
+        <div class="flex items-center justify-center space-x-1.5 text-emerald-900 text-xs font-bold">
+          <span>🎉</span>
+          <span>ロールプレイ終了 — 本日の対話は完了しました</span>
+        </div>
       </div>
     </header>
 
     <!-- ─── CHAT MESSAGES AREA ────────────────────────────────────────────── -->
-    <main id="chatScrollArea" class="flex-1 overflow-y-auto px-3 py-3.5 space-y-3.5 text-sm scroll-smooth">
+    <main id="chatScrollArea" class="flex-1 overflow-y-auto px-3.5 py-4 space-y-3.5 text-sm scroll-smooth">
       <!-- Chat items inserted dynamically via JS -->
     </main>
 
-    <!-- ─── QUICK REPLIES / TRIAGE SELECTION BAR ───────────────────────────── -->
-    <div id="quickReplyBar" class="px-3 py-2 bg-white/85 backdrop-blur-sm border-t border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0 theme-transition">
-      <!-- Quick chips injected via JS based on Phase & Context -->
-    </div>
-
     <!-- ─── INPUT AREA ─────────────────────────────────────────────────────── -->
-    <footer id="appFooter" class="p-2.5 sm:p-3 bg-white/95 backdrop-blur-md border-t border-slate-200/80 theme-transition shrink-0 z-30 pb-3">
-      <form id="chatForm" class="flex items-center gap-2 relative" onsubmit="event.preventDefault(); handleSend();">
-        
+    <footer id="appFooter" class="p-2.5 sm:p-3 themed-footer backdrop-blur-md border-t shrink-0 z-30 pb-3.5">
+      <form id="chatForm" class="flex items-end gap-2 relative" onsubmit="event.preventDefault(); handleSend();">
+
         <!-- Voice Input Mic Button -->
-        <button type="button" id="btnMic" title="声で気持ちを話す" class="flex items-center space-x-1 px-3 py-2 rounded-2xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-orange-50 hover:text-orange-600 border border-slate-200 transition shrink-0 active:scale-95">
+        <button type="button" id="btnMic" title="声で気持ちを話す" class="flex items-center space-x-1 px-3 py-2.5 rounded-2xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition shrink-0 active:scale-95">
           <svg class="w-4 h-4 fill-none stroke-current" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
             <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
@@ -246,19 +227,19 @@
           <span class="text-[11px]">音声</span>
         </button>
 
-        <!-- Text Input -->
+        <!-- Text Input (Click to populate next pattern message, edit freely, then press Send) -->
         <div class="relative flex-1">
-          <input 
-            type="text" 
-            id="messageInput" 
-            placeholder="今は無理に前を向かなくて大丈夫。悔しさを吐き出してね"
+          <textarea
+            id="messageInput"
+            rows="1"
+            placeholder="ここをタップして気持ちを話す（自由に入力もできます）"
             autocomplete="off"
-            class="w-full py-2.5 pl-3 pr-3 text-xs sm:text-sm bg-slate-100 text-slate-800 placeholder-slate-400 rounded-2xl border border-transparent focus:border-orange-300 focus:bg-white focus:outline-none transition shadow-inner"
-          />
+            class="w-full py-2.5 px-3.5 text-xs sm:text-sm themed-input text-slate-800 placeholder-slate-400 rounded-2xl border focus:outline-none transition shadow-inner resize-none overflow-y-auto max-h-28 leading-relaxed select-text"
+          ></textarea>
         </div>
 
         <!-- Send Button -->
-        <button type="submit" id="btnSend" class="flex items-center space-x-1 px-3.5 py-2.5 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-md shadow-orange-300 transition shrink-0 active:scale-95 disabled:opacity-50">
+        <button type="submit" id="btnSend" class="flex items-center space-x-1 px-3.5 py-2.5 rounded-2xl themed-send-btn text-white font-bold text-xs transition shrink-0 active:scale-95 disabled:opacity-50">
           <span>送信</span>
           <svg class="w-3.5 h-3.5 fill-none stroke-current" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="22" y1="2" x2="11" y2="13"/>
@@ -273,307 +254,323 @@
   <!-- ─── JAVASCRIPT LOGIC ──────────────────────────────────────────────── -->
   <script>
     /* ───────────────────────────────────────────────────────────────────────
-     * INLINED SVG ICONS
+     * 1. ICON & THEME PALETTE FOUNDATION
      * ─────────────────────────────────────────────────────────────────────── */
     const ICONS = {
       sparklesSm: `<svg class="w-3.5 h-3.5 fill-none stroke-current" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>`,
     };
 
-    /* ───────────────────────────────────────────────────────────────────────
-     * 3. 宣言的会話ステップデータ定義
-     * ─────────────────────────────────────────────────────────────────────── */
-    
-    // ▼ ここにステップを追加すると、パターンAの会話を増やせます
-    const patternASteps = [
-      {
-        id: "a-01",
-        phase: 1,
-        sender: "ai",
-        badge: { text: "① 感情受容：否定せず受け止める", className: "bg-orange-100 text-orange-700 border border-orange-200" },
-        text: "お疲れさまでした……。\nずっと心血を注ぎ、何ヶ月も準備を重ねてきた【第一志望】の企業。\nその【最終面接（役員面接）】まで死力を尽くして進んだあとの、不採用（お祈り）通知……。\n\nメールを開いた瞬間、心臓を強くえぐられたような衝撃と、目の前が真っ暗になる絶望感に襲われたよね。\n\n今は前なんて1ミリも向かなくていいし、反省なんて絶対にしないで。\n部屋のカーテンを閉め切って、ベッドから起き上がれなくなっているその悔しさ、悲しさ、そのままここに吐き出してね。私は最後まであなたの味方だからね。",
-        delay: 1000
-      },
-      {
-        id: "a-02",
-        phase: 1,
-        sender: "user",
-        text: "もう就活やめたい…第一志望だったのに最終面接で落ちて、自分の全人格も、大学4年間頑張ってきたすべてを否定されたみたいで涙が止まらない…もうどうでもいい、何もやりたくない",
-        delay: 2000
-      },
-      {
-        id: "a-03",
-        phase: 1,
-        sender: "ai",
-        badge: { text: "🧡 メンタルケア：深い自責と絶望感を受容", className: "bg-rose-100 text-rose-700 border border-rose-200" },
-        text: "【絶対にあなたが悪いんじゃないよ】\n「4年間のすべてを否定された」「もうどうでもいい、何もやりたくない」……そう思ってしまうの、本当に無理もないよ。\n\n高校を卒業してからの大学4年間、サークルもバイトも勉強も、全部この第一志望に入りたい一心で積み重ねてきたんだもんね。\n\nそれがたった1通のお祈りメールで突き返されたら、これまでの人生や自分の存在そのものを否定されたように感じるのが当たり前だよ。\n今は何もやりたくなくていい。部屋に引きこもっていていい。その絶望を、無理にポジティブに変えようとしなくていいんだよ。",
-        delay: 2400
-      },
-      {
-        id: "a-04",
-        phase: 1,
-        sender: "user",
-        text: "親や周りの友達にもずっと受かる風に言ってたから、落ちたなんて恥ずかしくて誰にも言えない…あんなに準備した自分が情けなくて、ただ部屋で毛布かぶって震えてる",
-        delay: 2200
-      },
-      {
-        id: "a-05",
-        phase: 1,
-        sender: "ai",
-        badge: { text: "🍵 ペース確認（ワンクッション）", className: "bg-amber-100 text-amber-800 border border-amber-200" },
-        text: "誰にも言えなくて、たった一人で毛布にくるまって震えていたんだね……。その孤独と悔しさ、痛いほどわかるよ。\n\n明後日にはB社の面接も控えているけれど、今はまだ心臓がバクバクして気持ちが追いつかないよね。\n\n急かすつもりは一切ないよ。まだ気持ちが追いついていないなら、もう少しこのまま受け止めるよ。もしほんの少しだけ整理できそうなら、明後日のB社に向けて無理のない範囲で一緒に見ていこうか？\nあなたのペースで選んでね。",
-        delay: 2400,
-        choices: [
-          {
-            label: "🧭 少し吐き出せたから、明後日のB社に向けて整理したい",
-            text: "少しだけ気持ちを吐き出せたかも。明後日にB社の面接もあるから、何がダメだったのか無理のない範囲で整理したい",
-            action: "continue",
-            nextStepId: "a-06"
-          },
-          {
-            label: "🛌 今日はもう何もしたくないから泥のように休みたい",
-            text: "今日はもう何もしたくないから、画面を閉じて泥のように休むよ…",
-            action: "休養",
-            nextStepId: "a-rest"
-          }
-        ]
-      },
-      // 休養・低負荷着地ステップ
-      {
-        id: "a-rest",
-        phase: 1,
-        sender: "ai",
-        badge: { text: "🌿 休養モード：低負荷着地", className: "bg-emerald-100 text-emerald-800 border border-emerald-200" },
-        text: "無理しないでね。今日は画面を閉じて、少しでも体を休めよう。\n今はエネルギーを充電することが最優先だよ。明日のことやB社の面接も、休んでからで大丈夫。\n\nまた動きたくなったらいつでも話しかけてね。いつでも待っているよ。",
-        delay: 1500,
-        isRestLanding: true
-      },
-      // Phase 2：状況整理・トリアージ
-      {
-        id: "a-06",
-        phase: 2,
-        sender: "ai",
-        badge: { text: "⚡ 直近タスク・緊急トリアージ", className: "bg-blue-100 text-blue-700 border border-blue-200" },
-        text: "その勇気、本当にすごいよ。明後日にB社面接がある状況だからこそ、焦ってパニックにならないよう【直近タスクの緊急トリアージ】をしよう。\n\nまずは今回の第一志望の選考で使っていたES（ガクチカ）や、役員面接の様子を少しだけ振り返ってみよう。\nどんな内容で挑んでいたのかな？",
-        delay: 2200
-      },
-      {
-        id: "a-07",
-        phase: 2,
-        sender: "user",
-        text: "最終面接まで通過していたES（ガクチカ）を見てもらいたい。カフェでの新人離職率を下げるためにマニュアルを作って教育したエピソードなんだけど、どこかおかしかったのかな？",
-        delay: 2200
-      },
-      {
-        id: "a-08",
-        phase: 2,
-        sender: "ai",
-        text: "「カフェでの新人離職率を下げるマニュアル作成と教育」、これは何百人もの応募者の中から役員面接まで残った素晴らしい強みだよ！あなたの主体性と人を巻き込む行動力は本物だね。\n\nでは、あの緊迫した役員面接の場で、役員から「何を聞かれ、どこで詰まってしまったのか」を教えてくれるかな？",
-        delay: 2200
-      },
-      {
-        id: "a-09",
-        phase: 2,
-        sender: "user",
-        text: "役員面接で「うちの企業理念の何に共感し、泥臭く体現できるか？」と深掘りされたとき、形式的なことしか言えず詰まってしまった…現場の課題解決プロセスを語るべきだったのかな",
-        delay: 2200
-      },
-      // Phase 3：再行動支援（失敗構造化メモ ＆ モジュール3カード）
-      {
-        id: "a-10",
-        phase: 3,
-        sender: "ai",
-        badge: { text: "💎 失敗の構造化完了", className: "bg-emerald-100 text-emerald-700 border border-emerald-200" },
-        text: "素晴らしい自己洞察だよ！詰まった理由は「あなたの熱意不足」ではなく、「形式的な理念共感にとどまり、最大の武器である現場の泥臭いプロセスを接続できなかったこと」にあるとハッキリしたね。\n\nあなたの発言に基づいて、【失敗構造化メモ】と【モジュール3：明後日のB社対策＆個別推薦求人】をリアルタイム生成したよ！",
-        delay: 2000,
-        card: {
-          type: "patternA_results"
-        }
-      }
-    ];
-
-    // ▼ パターンB（滑り止め・ES落ち、1週間余裕）の会話ステップ
-    const patternBSteps = [
-      {
-        id: "b-01",
-        phase: 1,
-        sender: "ai",
-        badge: { text: "① 感情受容：ショックの受け止め", className: "bg-blue-100 text-blue-700 border border-blue-200" },
-        text: "お疲れさまでした。\n持ち駒として受けた企業のES（書類選考）での不採用通知……。\n「滑り止めのつもりだったのに落ちるなんて…」と、プライドが傷ついたり、今後の就活への漠然とした不安が湧いてくるよね。\n\n次の企業の選考予定まではまだ1週間ほど日数があるよ。\nまずは焦らずに、いま感じているモヤモヤやショックをここに吐き出して、気持ちを整えていこう。",
-        delay: 1000
-      },
-      {
-        id: "b-02",
-        phase: 1,
-        sender: "user",
-        text: "滑り止めの企業だったのに書類で落ちて、自分はどこにも受からないんじゃないかってショックを受けてる…",
-        delay: 2000
-      },
-      {
-        id: "b-03",
-        phase: 1,
-        sender: "ai",
-        badge: { text: "🍵 ペース確認・ワンクッション", className: "bg-amber-100 text-amber-800 border border-amber-200" },
-        text: "滑り止めと思っていた企業だからこそ、「自分はどこにも受からないんじゃないか」って余計に自信を削られてしまうよね……。\nでもね、書類選考の不採用はあなたの能力不足ではなく、単にESの「書き方のフォーカス」が少し企業とズレていただけなんだよ。\n\n次の選考までまだ1週間日数もあるし、焦らなくて大丈夫だよ。どうしたいか選んでね。",
-        delay: 2200,
-        choices: [
-          {
-            label: "📄 今回のESのどこがダメだったか客観的に見直したい",
-            text: "今回のESのどこがダメだったか客観的に見直してみたい",
-            action: "continue",
-            nextStepId: "b-04"
-          },
-          {
-            label: "☕ 今日はとりあえず息抜きして明日からやる（休養）",
-            text: "今日はとりあえず息抜きして、明日から切り替えて頑張るよ",
-            action: "休養",
-            nextStepId: "b-rest"
-          }
-        ]
-      },
-      {
-        id: "b-rest",
-        phase: 1,
-        sender: "ai",
-        badge: { text: "🌿 休養モード：低負荷着地", className: "bg-emerald-100 text-emerald-800 border border-emerald-200" },
-        text: "良い判断だよ！まだ1週間余裕があるから、今日は美味しいものでも食べてゆっくりリフレッシュしよう。\n動きたくなったらまたいつでも声かけてね。",
-        delay: 1500,
-        isRestLanding: true
-      },
-      {
-        id: "b-04",
-        phase: 2,
-        sender: "ai",
-        badge: { text: "② 状況整理：ES弱点分析", className: "bg-blue-100 text-blue-700 border border-blue-200" },
-        text: "前向きに向き合えていて素晴らしいよ！1週間の余裕を最大限活かそう。\n落ちてしまったESの自己PRやガクチカで、気になっている点はあるかな？",
-        delay: 2000
-      },
-      {
-        id: "b-05",
-        phase: 2,
-        sender: "user",
-        text: "落ちてしまったESの自己PRを見てもらいたい。具体性や再現性が足りず、型通りの優等生的な表現になっていた気がする…自分の強みをもっと際立たせたい",
-        delay: 2200
-      },
-      {
-        id: "b-06",
-        phase: 3,
-        sender: "ai",
-        badge: { text: "③ 再行動支援：ESリベンジ", className: "bg-emerald-100 text-emerald-700 border border-emerald-200" },
-        text: "原因がすごくクリアになったね！「型通りの優等生表現」から「あなた独自の泥臭い課題解決プロセス」へブラッシュアップするための改善チェックリストを作成したよ！",
-        delay: 2000,
-        card: {
-          type: "patternB_results"
-        }
-      }
-    ];
-
-    /* ───────────────────────────────────────────────────────────────────────
-     * STATE MANAGEMENT
-     * ─────────────────────────────────────────────────────────────────────── */
-    const STATE = {
-      scenario: 'A', // 'A' | 'B'
-      phase: 1,      // 1: 感情受容, 2: 状況整理, 3: 再行動支援
-      history: [],
-      isDemoPlaying: false,
-      demoTimer: null,
-      isWaitingAi: false,
-      isRestMode: false,
-      currentStepIndex: 0,
+    const PHASE_CONFIG = {
+      emotionDumpTarget: 5, // 感情受容から状況整理へ強制移行する吐き出し回数
+      analysisTarget: 6,    // 状況整理（ES・面接2回＋自己理解の質問4回）から再行動支援へ移行する回数
     };
 
-    /* ─── QUICK REPLY CHIPS PER SCENARIO ─── */
-    const QUICK_CHIPS = {
-      A: {
-        phase1: [
-          { label: '💔 4年間すべて否定された気分…何もしたくない', text: 'もう就活やめたい…第一志望だったのに最終面接で落ちて、自分の全人格も、大学4年間頑張ってきたすべてを否定されたみたいで涙が止まらない…もうどうでもいい、何もやりたくない' },
-          { label: '😭 親や友達にも顔向けできない…部屋で震えてる', text: '親や周りの友達にもずっと第一志望って受かる風に言ってたから、落ちたなんて恥ずかしくて誰にも言えない…あんなに準備した自分が情けなくて、ただ部屋で毛布かぶって震えてる' },
-        ],
-        phase2: [
-          { label: '📄 最終まで通ったES・ガクチカを見てもらいたい', text: '最終面接まで通過していたES（ガクチカ）を見てもらいたい。カフェでの新人離職率を下げるためにマニュアルを作って教育したエピソードなんだけど、どこかおかしかったのかな？' },
-          { label: '🏢 役員面接で理念の深掘りで詰まった', text: '役員面接で「うちの企業理念の何に共感し、泥臭く体現できるか？」と深掘りされたとき、形式的なことしか言えず詰まってしまった…現場の課題解決プロセスを語るべきだったのかな' },
-        ],
-        phase3: [
-          { label: '🧭 失敗構造化メモ＆根拠を見る', text: '今回の失敗を構造化したメモと、自動生成された企業検索フィルターを教えて！' },
-          { label: '🚀 明後日のB社面接対策とC社推薦を確認する', text: '明後日のB社に向けた想定問答と、推薦求人C社（マッチ度92%）の詳細を確認したい！' },
-        ]
-      },
-      B: {
-        phase1: [
-          { label: '😣 滑り止めで落ちて自信を失った…', text: '滑り止めの企業だったのに書類で落ちて、自分はどこにも受からないんじゃないかってショックを受けてる…' },
-          { label: '🍵 まだ1週間あるから落ち着いてESを見直したい', text: '次の面接まで1週間あるから、焦らず客観的にESのどこが弱かったのか見直してみたい' },
-        ],
-        phase2: [
-          { label: '📄 落ちたESの自己PRを添削してほしい', text: '落ちてしまったESの自己PRを見てもらいたい。具体性や再現性が足りなかったのかな？' },
-          { label: '💡 自分の強みをもっと尖らせるには？', text: '型通りの優等生的な表現になっていた気がする。自分の独自の強みをもっと際立たせたい' },
-        ],
-        phase3: [
-          { label: '📊 ES改善チェックリストを見る', text: 'ブラッシュアップされた自己分析と、来週に向けたES改善チェックリストを教えて！' },
-        ]
-      }
-    };
-
-    /* ─── THEME CONFIGURATION ─── */
-    const THEMES = {
+    /**
+     * 各フェーズの基準カラーパレット（HEX）
+     * フェーズ1(感情受容): 温かな暖色系 -> フェーズ2(状況整理): 落ち着いたブルー系 -> フェーズ3(再行動支援): 希望のエメラルド系
+     */
+    const PHASE_PALETTES = {
       1: {
-        name: '感情受容',
-        badge: '① 感情受容・深い傾聴',
-        subtitle: '絶望を受け止め、心をゆっくり休める',
-        appBg: '#FAF8F5',
-        activeTabBg: 'bg-orange-50 border-orange-300 text-orange-700 shadow-xs',
-        inactiveTabBg: 'bg-slate-50 border-slate-200 text-slate-400',
-        badgeClass: 'bg-orange-100 text-orange-700',
-        avatarGrad: 'from-amber-500 to-orange-400 shadow-orange-300/50',
-        btnSendBg: 'bg-orange-500 hover:bg-orange-600 shadow-orange-300',
-        inputPlaceholder: '今は無理に前を向かなくて大丈夫。悔しさを吐き出してね',
-        userBubbleBg: 'bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-orange-200',
-        aiBubbleBg: 'bg-white text-slate-800 border border-orange-100 shadow-xs',
+        appBg: '#FAF6F0',
+        headerBg: '#FFFBF7',
+        footerBg: '#FFFBF7',
+        border: '#FED7AA',
+        accent: '#F97316',
+        accentDark: '#EA580C',
+        accentText: '#C2410C',
+        gradFrom: '#F59E0B',
+        gradTo: '#F97316',
+        aiBorder: '#FFEDD5',
+        inputBg: '#FEF3E8',
+        ambientTop: '#F59E0B',
+        ambientBottom: '#F97316',
+        placeholder: 'ここをタップして気持ちを話す（自由に入力もできます）',
       },
       2: {
-        name: '状況整理',
-        badge: '② 状況整理・直近トリアージ',
-        subtitle: 'ES深掘り・問答分析・弱点の因数分解',
-        appBg: '#F3F6FA',
-        activeTabBg: 'bg-blue-50 border-blue-300 text-blue-700 shadow-xs',
-        inactiveTabBg: 'bg-slate-50 border-slate-200 text-slate-400',
-        badgeClass: 'bg-blue-100 text-blue-700',
-        avatarGrad: 'from-blue-500 to-indigo-500 shadow-blue-300/50',
-        btnSendBg: 'bg-blue-600 hover:bg-blue-700 shadow-blue-300',
-        inputPlaceholder: 'ESの内容や、面接で手こずった質問を教えてね',
-        userBubbleBg: 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-blue-200',
-        aiBubbleBg: 'bg-white text-slate-800 border border-blue-100 shadow-xs',
+        appBg: '#EFF5FC',
+        headerBg: '#F8FBFF',
+        footerBg: '#F8FBFF',
+        border: '#BFDBFE',
+        accent: '#2563EB',
+        accentDark: '#1D4ED8',
+        accentText: '#1E40AF',
+        gradFrom: '#3B82F6',
+        gradTo: '#4F46E5',
+        aiBorder: '#DBEAFE',
+        inputBg: '#EBF2FC',
+        ambientTop: '#3B82F6',
+        ambientBottom: '#6366F1',
+        placeholder: 'ここをタップして状況を話す、または自由に入力してね',
       },
       3: {
-        name: '再行動支援',
-        badge: '③ 再行動支援・個別伴走',
-        subtitle: '失敗の構造化・直近対策・個別推薦',
-        appBg: '#F0F9F5',
-        activeTabBg: 'bg-emerald-50 border-emerald-300 text-emerald-700 shadow-xs',
-        inactiveTabBg: 'bg-slate-50 border-slate-200 text-slate-400',
-        badgeClass: 'bg-emerald-100 text-emerald-700',
-        avatarGrad: 'from-emerald-500 to-teal-500 shadow-emerald-300/50',
-        btnSendBg: 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-300',
-        inputPlaceholder: 'B社対策や推薦企業について質問してみてね',
-        userBubbleBg: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-emerald-200',
-        aiBubbleBg: 'bg-white text-slate-800 border border-emerald-100 shadow-xs',
+        appBg: '#ECF9F3',
+        headerBg: '#F5FCF9',
+        footerBg: '#F5FCF9',
+        border: '#A7F3D0',
+        accent: '#059669',
+        accentDark: '#047857',
+        accentText: '#065F46',
+        gradFrom: '#10B981',
+        gradTo: '#0D9488',
+        aiBorder: '#D1FAE5',
+        inputBg: '#E6F6EF',
+        ambientTop: '#10B981',
+        ambientBottom: '#14B8A6',
+        placeholder: 'おすすめ企業や次の一歩について質問してみてね',
       }
     };
 
     /* ───────────────────────────────────────────────────────────────────────
-     * INITIALIZATION
+     * 2. CONVERSATION SCENARIO FOUNDATION
+     * ─────────────────────────────────────────────────────────────────────── */
+    const INITIAL_AI_MESSAGE =
+      "お疲れさまでした……。\n" +
+      "ずっと心血を注いで、何ヶ月も準備を重ねてきた第一志望の企業。\n" +
+      "その最終面接まで死力を尽くして進んだあとの、不採用の通知……。\n\n" +
+      "メールを開いた瞬間、目の前が真っ暗になるような衝撃と絶望感に襲われたよね。\n\n" +
+      "今は前なんて1ミリも向かなくていいし、反省なんて絶対にしないで。\n" +
+      "部屋のカーテンを閉め切って起き上がれなくなっているその悔しさも、悲しさも、そのままここに吐き出してね。私は最後まであなたの味方だよ。";
+
+    /**
+     * テキストバーをクリックしたときに順番に入力される、利用者の想定発話データ
+     */
+    const PRESET_USER_INPUTS = {
+      phase1: [
+        "もう就活やめたい…第一志望だったのに最終面接で落ちて、自分の全人格も、大学4年間頑張ってきたすべてを否定されたみたいで涙が止まらない…もうどうでもいい、何もやりたくない",
+        "親や周りの友達にもずっと受かる風に言ってたから、落ちたなんて恥ずかしくて誰にも言えない…あんなに準備した自分が情けなくて、ただ部屋で毛布かぶって震えてる",
+        "他社も含めて今後の選考予定はもうゼロだし、今からまたES書いて一からやり直す気力なんて一ミリも残ってないよ…",
+        "あんなに面接対策も企業研究もやったのに全部無駄だったのかな…自分が社会から必要とされていない気がしてすごく怖い",
+        "誰にも言えなくてずっと一人で抱え込んでて本当に苦しかった…ここで吐き出して聞いてもらえて、少しだけ息ができるようになってきたかも"
+      ],
+      phase2: [
+        "最終面接まで通過していたES（ガクチカ）を見てもらいたい。カフェでの新人離職率を下げるためにマニュアルを作って教育したエピソードなんだけど、どこかおかしかったのかな？",
+        "役員面接で「うちの企業理念の何に共感し、泥臭く体現できるか？」と深掘りされたとき、形式的なことしか言えず詰まってしまった…現場の課題解決プロセスを語るべきだったのかな",
+        "最近は休日にカフェ巡りをしたり、友だちの相談に乗ったりするのが好きかな。誰かが『これ困ってるんだよね』って話してるのを一緒に整理して、少し笑顔になってもらえる時間がすごく好きなんだよね",
+        "相手のペースや気持ちを置いてきぼりにしないことかな。正論を押し付けるんじゃなくて、相手の目線に立って『どうしたらやりやすくなるかな』って一緒に考えることを一番大切にしてるかも",
+        "決められたルールやスローガンをただ盲目的に守らされたり、理由もわからず数字だけで急かされたりする空気感はすごく息苦しくなっちゃう。自分の頭で工夫できる余白がある方が自分らしくいられるな",
+        "目の前の人の『助かった、ありがとう』っていう言葉を近くで聞きながら、仲間と和やかに工夫を出し合って働ける毎日だったら、すごくやりがいを持って楽しく過ごせそう"
+      ],
+      phase3: [
+        "推薦企業C社について、もう少し詳しく教えてもらえる？",
+        "ありがとう！自分の好きなことや大切にしていることも見えてきたし、C社の選考に前向きにチャレンジしてみるよ"
+      ]
+    };
+
+    /**
+     * フェーズ1（感情受容：1〜5回目）のAI応答テンプレート
+     */
+    const PHASE1_EMPATHY_REPLIES = [
+      // 1回目への応答
+      "【絶対にあなたが悪いんじゃないよ】\n" +
+      "「すべてを否定された」「もうどうでもいい、何もやりたくない」……そう思ってしまうの、本当に無理もないよ。\n\n" +
+      "大学4年間、サークルもバイトも勉強も、全部この第一志望に入りたい一心で積み重ねてきたんだもんね。それをお祈りメール1通で突き返されたら、存在そのものを否定されたように感じるのが当たり前だよ。\n\n" +
+      "今は何もやりたくなくていい。その絶望を無理にポジティブに変えなくていいから、胸の中にあるものをそのまま吐き出し続けてね。",
+
+      // 2回目への応答
+      "誰にも言えなくて、たった一人で毛布にくるまって震えていたんだね……。\n" +
+      "期待してくれていた家族や友達の顔を思い浮かべるほど、「恥ずかしい」「情けない」って自分を責めてしまうよね。\n\n" +
+      "でもね、ここまで本気で準備して、最終面接まで走り切ったことは絶対に恥なんかじゃないよ。いまは周りの目なんて気にしなくていいから、もっとあなたの本音を聞かせてね。",
+
+      // 3回目への応答
+      "他社の選考予定がゼロになって、目の前が真っ暗なまま行き止まりに立たされたような気持ちなんだよね……。\n" +
+      "「また一からやり直す気力なんて残っていない」と感じるのは当然だよ。それだけ第一志望に、心も体も全部を注ぎ込んでいたんだから。\n\n" +
+      "今は次の予定のことなんて1ミリも考えなくて大丈夫だよ。心の中に溜まっている苦しさを、まだ遠慮なく話してね。",
+
+      // 4回目への応答
+      "あれだけ時間をかけて面接対策も企業研究もやり切ったからこそ、「全部無駄だったのかな」「必要とされていないのかも」って怖くなるよね……。\n\n" +
+      "でも絶対に忘れないでほしいのは、1つの企業の役員との相性で、あなたの人間性や4年間の努力が否定されることは決してないということ。\n" +
+      "その怖さも悔しさも全部私が受け止めるから、もう少しだけ今の気持ちを吐き出してね。",
+
+      // 5回目への受容応答（この直後にフェーズ2へ強制移行する）
+      "苦しい気持ちをここまでたくさん吐き出してくれて、本当にありがとう。\n" +
+      "たった一人で抱え込んで、もう限界なくらい張り詰めていたんだよね。ここで少し息ができるようになったなら、本当によかった。\n\n" +
+      "あなたがこれまで積み重ねてきた努力の熱量も、誠実さも、絶対に消えたりしないからね。"
+    ];
+
+    const PHASE2_TRANSITION_MESSAGE =
+      "気持ちをしっかり受け止めたよ。ここからは私と一緒に、少しずつ今の状況を整理していこうね。\n\n" +
+      "今後の選考予定がない今だからこそ、焦って闇雲に動くのではなく、「今回の選考で何が起きていたのか」や「あなた自身がどんな人なのか」をゆっくり紐解いていくよ。\n\n" +
+      "まずは今回の第一志望で役員面接まで通過していたES（ガクチカ）や、面接で話していたことを振り返ってみよう。どんなエピソードで挑んでいたのか教えてくれるかな？";
+
+    /**
+     * フェーズ2（状況整理：ES・面接振り返り2回 ＋ 就活から離れた自己理解質問4回）のAI応答テンプレート
+     */
+    const PHASE2_ANALYSIS_REPLIES = [
+      // 1回目（ES）への応答 -> 役員面接の詰まりを聞く
+      "「カフェでの新人離職率を下げるマニュアル作成と教育」、これは何百人もの応募者の中から役員面接まで残った素晴らしい強みだよ！あなたの主体性と、周りを巻き込みながら寄り添う行動力は本物だね。\n\n" +
+      "では、あの緊迫した役員面接の場で、面接官から「何を聞かれ、どこで詰まってしまったのか」を教えてくれるかな？",
+
+      // 2回目（役員面接の詰まり）への応答 -> 就活以外の質問①（好きなこと・夢中になれる時間）
+      "なるほど……「形式的なことしか言えず詰まってしまった」のは、あなたの熱意が足りなかったからではなく、あなたの自然な考え方や心地よいスタイルと、その会社の型が少し違っていただけかもしれないね。\n\n" +
+      "ここで少し就活のことは脇に置いて、あなた自身のことについて教えてほしいな。\n" +
+      "普段の生活や趣味、友だちとの時間など何でもいいんだけど、時間を忘れるくらい「これ好きだな」「夢中になれるな」って思うことってどんなこと？",
+
+      // 3回目（好きなこと）への応答 -> 就活以外の質問②（人と関わるときに大切にしていること）
+      "カフェ巡りや、友だちの相談に乗って一緒に整理する時間が好きなんだね！\n" +
+      "誰かが困っているのを放っておけなくて、相手が少し笑顔になる瞬間に喜びを感じられるって、本当に素敵な感性だよ。\n\n" +
+      "じゃあ、友だちやバイト先の仲間など、普段誰かと関わるときに「これだけは大事にしたいな」って無意識に大切にしていることって何かある？",
+
+      // 4回目（大切にしていること）への応答 -> 就活以外の質問③（自分らしくいられない環境・譲れない軸）
+      "「相手のペースや気持ちを置いてきぼりにしない」「正論を押し付けず、同じ目線で一緒に考える」……まさにあなたらしさがすごくよく伝わってくるよ。\n" +
+      "カフェで新人さんの離職率を下げられたのも、きっとその優しさと寄り添う姿勢があったからこそだね。\n\n" +
+      "逆に、これまでの学校生活や日常の中で「こういう空気感や環境だと、ちょっと息苦しいな・自分らしくいられないな」と感じるのはどんなとき？",
+
+      // 5回目（息苦しい環境）への応答 -> 就活以外の質問④（理想の毎日・幸せを感じる姿）
+      "決められたスローガンを盲目的に守らされたり、数字だけで急かされたりする空気より、「自分の頭で工夫できる余白」がある環境の方が伸び伸びできるんだね。\n" +
+      "その感覚がわかると、さっきの役員面接で言葉に詰まった理由も、すごく腑に落ちてくるよ。\n\n" +
+      "最後にもうひとつだけ教えてね。もし就活の評価や世間体を一切気にしなくていいとしたら、これから先どんな毎日を過ごせたら「いいな、心地よいな」と思えそう？"
+    ];
+
+    /* ───────────────────────────────────────────────────────────────────────
+     * 3. STATE MANAGEMENT
+     * ─────────────────────────────────────────────────────────────────────── */
+    const STATE = {
+      phase: 1,              // 1: 感情受容, 2: 状況整理, 3: 再行動支援
+      emotionDumpCount: 0,   // フェーズ1での感情吐き出し回数 (0 -> 5)
+      analysisStepCount: 0,  // フェーズ2での状況整理ステップ回数 (0 -> 6)
+      actionStepCount: 0,    // フェーズ3での対話回数
+      history: [],
+      isWaitingAi: false,
+      isRestMode: false,
+      isCompleted: false,    // ロールプレイ完了状態
+      colorPosition: 1.0,    // 1.0(Phase1) -> 2.0(Phase2) -> 3.0(Phase3)
+      targetColorPosition: 1.0,
+      colorAnimFrame: null,
+    };
+
+    /* ───────────────────────────────────────────────────────────────────────
+     * 4. COLOR INTERPOLATION ENGINE (フェーズ間の段階的色遷移)
+     * ─────────────────────────────────────────────────────────────────────── */
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function lerpHex(hexA, hexB, t) {
+      const clamped = Math.max(0, Math.min(1, t));
+      const a = hexToRgb(hexA);
+      const b = hexToRgb(hexB);
+      const r = Math.round(a.r + (b.r - a.r) * clamped);
+      const g = Math.round(a.g + (b.g - a.g) * clamped);
+      const bl = Math.round(a.b + (b.b - a.b) * clamped);
+      return `rgb(${r}, ${g}, ${bl})`;
+    }
+
+    function hexToRgba(hexA, hexB, t, alpha) {
+      const clamped = Math.max(0, Math.min(1, t));
+      const a = hexToRgb(hexA);
+      const b = hexToRgb(hexB);
+      const r = Math.round(a.r + (b.r - a.r) * clamped);
+      const g = Math.round(a.g + (b.g - a.g) * clamped);
+      const bl = Math.round(a.b + (b.b - a.b) * clamped);
+      return `rgba(${r}, ${g}, ${bl}, ${alpha})`;
+    }
+
+    /**
+     * 連続値 pos (1.0〜3.0) に応じたテーマ色をCSS変数へ適用する
+     */
+    function applyThemeAtPosition(pos) {
+      let fromPhase = 1;
+      let toPhase = 2;
+      let t = 0;
+
+      if (pos <= 1) {
+        fromPhase = 1; toPhase = 2; t = 0;
+      } else if (pos < 2) {
+        fromPhase = 1; toPhase = 2; t = pos - 1;
+      } else if (pos === 2) {
+        fromPhase = 2; toPhase = 3; t = 0;
+      } else if (pos < 3) {
+        fromPhase = 2; toPhase = 3; t = pos - 2;
+      } else {
+        fromPhase = 3; toPhase = 3; t = 0;
+      }
+
+      const pA = PHASE_PALETTES[fromPhase];
+      const pB = PHASE_PALETTES[toPhase];
+      const rootStyle = document.documentElement.style;
+
+      rootStyle.setProperty('--theme-app-bg', lerpHex(pA.appBg, pB.appBg, t));
+      rootStyle.setProperty('--theme-header-bg', hexToRgba(pA.headerBg, pB.headerBg, t, 0.92));
+      rootStyle.setProperty('--theme-footer-bg', hexToRgba(pA.footerBg, pB.footerBg, t, 0.95));
+      rootStyle.setProperty('--theme-border', lerpHex(pA.border, pB.border, t));
+      rootStyle.setProperty('--theme-accent', lerpHex(pA.accent, pB.accent, t));
+      rootStyle.setProperty('--theme-accent-dark', lerpHex(pA.accentDark, pB.accentDark, t));
+      rootStyle.setProperty('--theme-accent-text', lerpHex(pA.accentText, pB.accentText, t));
+      rootStyle.setProperty('--theme-accent-shadow', hexToRgba(pA.accent, pB.accent, t, 0.28));
+      rootStyle.setProperty('--theme-grad-from', lerpHex(pA.gradFrom, pB.gradFrom, t));
+      rootStyle.setProperty('--theme-grad-to', lerpHex(pA.gradTo, pB.gradTo, t));
+      rootStyle.setProperty('--theme-ai-border', lerpHex(pA.aiBorder, pB.aiBorder, t));
+      rootStyle.setProperty('--theme-input-bg', lerpHex(pA.inputBg, pB.inputBg, t));
+      rootStyle.setProperty('--theme-ambient-top', hexToRgba(pA.ambientTop, pB.ambientTop, t, 0.18));
+      rootStyle.setProperty('--theme-ambient-bottom', hexToRgba(pA.ambientBottom, pB.ambientBottom, t, 0.16));
+    }
+
+    /**
+     * 目標のカラーポジションへ向かって滑らかにアニメーション補間する
+     */
+    function animateThemeTo(targetPos, duration = 900) {
+      if (STATE.colorAnimFrame) {
+        cancelAnimationFrame(STATE.colorAnimFrame);
+        STATE.colorAnimFrame = null;
+      }
+
+      const startPos = STATE.colorPosition;
+      STATE.targetColorPosition = targetPos;
+
+      if (Math.abs(targetPos - startPos) < 0.001 || duration <= 0) {
+        STATE.colorPosition = targetPos;
+        applyThemeAtPosition(targetPos);
+        return;
+      }
+
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const rawT = Math.min(1, elapsed / duration);
+        // easeInOutCubic
+        const eased = rawT < 0.5
+          ? 4 * rawT * rawT * rawT
+          : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+
+        STATE.colorPosition = startPos + (targetPos - startPos) * eased;
+        applyThemeAtPosition(STATE.colorPosition);
+
+        if (rawT < 1) {
+          STATE.colorAnimFrame = requestAnimationFrame(step);
+        } else {
+          STATE.colorPosition = targetPos;
+          applyThemeAtPosition(targetPos);
+          STATE.colorAnimFrame = null;
+        }
+      }
+
+      STATE.colorAnimFrame = requestAnimationFrame(step);
+    }
+
+    function updateInputPlaceholder() {
+      if (STATE.isRestMode) return;
+      const input = document.getElementById('messageInput');
+      const palette = PHASE_PALETTES[STATE.phase] || PHASE_PALETTES[1];
+      if (input) {
+        input.placeholder = palette.placeholder;
+      }
+    }
+
+    /* ───────────────────────────────────────────────────────────────────────
+     * 5. INITIALIZATION & INPUT HANDLERS
      * ─────────────────────────────────────────────────────────────────────── */
     function initApp() {
       const btnReset = document.getElementById('btnReset');
       if (btnReset) {
         btnReset.addEventListener('click', () => {
-          stopAutoDemo();
           resetAll();
-        });
-      }
-
-      const btnAutoDemo = document.getElementById('btnAutoDemo');
-      if (btnAutoDemo) {
-        btnAutoDemo.addEventListener('click', () => {
-          toggleAutoDemo();
         });
       }
 
@@ -581,6 +578,27 @@
       if (btnMic) {
         btnMic.addEventListener('click', () => {
           simulateVoiceInput();
+        });
+      }
+
+      const messageInput = document.getElementById('messageInput');
+      if (messageInput) {
+        // テキストバーをクリックすると、今のパターンの人の言葉が入力される
+        messageInput.addEventListener('click', () => {
+          populatePresetOnInputClick();
+        });
+
+        // 入力量に応じて高さを自動調整
+        messageInput.addEventListener('input', () => {
+          autoResizeTextarea(messageInput);
+        });
+
+        // Enterキーで送信（Shift+Enterで改行、IME変換中は無視）
+        messageInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+            e.preventDefault();
+            handleSend();
+          }
         });
       }
 
@@ -593,84 +611,54 @@
       initApp();
     }
 
-    /* ───────────────────────────────────────────────────────────────────────
-     * SCENARIO SWITCHING (PATTERN A vs PATTERN B)
-     * ─────────────────────────────────────────────────────────────────────── */
-    function switchScenario(scenarioKey) {
-      if (STATE.scenario === scenarioKey && !STATE.isDemoPlaying && !STATE.isRestMode) return;
-      stopAutoDemo();
-      STATE.scenario = scenarioKey;
+    function autoResizeTextarea(el) {
+      if (!el) return;
+      el.style.height = 'auto';
+      const maxHeight = 112; // 7rem (max-h-28)
+      el.style.height = Math.min(el.scrollHeight, maxHeight) + 'px';
+    }
 
-      const btnA = document.getElementById('btnScenarioA');
-      const btnB = document.getElementById('btnScenarioB');
-
-      if (scenarioKey === 'A') {
-        btnA.className = 'flex-1 py-1 px-2 rounded-lg text-[10.5px] font-bold transition-all text-center flex items-center justify-center space-x-1 bg-white text-orange-700 shadow-xs border border-orange-200';
-        btnB.className = 'flex-1 py-1 px-2 rounded-lg text-[10.5px] font-bold transition-all text-center flex items-center justify-center space-x-1 text-slate-600 hover:text-slate-800';
-      } else {
-        btnB.className = 'flex-1 py-1 px-2 rounded-lg text-[10.5px] font-bold transition-all text-center flex items-center justify-center space-x-1 bg-white text-blue-700 shadow-xs border border-blue-200';
-        btnA.className = 'flex-1 py-1 px-2 rounded-lg text-[10.5px] font-bold transition-all text-center flex items-center justify-center space-x-1 text-slate-600 hover:text-slate-800';
+    /**
+     * 現在のフェーズとやり取り回数に応じて、次に入力される想定発話を返す
+     */
+    function getNextPresetUserInput() {
+      if (STATE.phase === 1) {
+        const idx = Math.min(STATE.emotionDumpCount, PRESET_USER_INPUTS.phase1.length - 1);
+        return PRESET_USER_INPUTS.phase1[idx];
       }
+      if (STATE.phase === 2) {
+        const idx = Math.min(STATE.analysisStepCount, PRESET_USER_INPUTS.phase2.length - 1);
+        return PRESET_USER_INPUTS.phase2[idx];
+      }
+      if (STATE.phase === 3) {
+        if (STATE.actionStepCount < PRESET_USER_INPUTS.phase3.length) {
+          return PRESET_USER_INPUTS.phase3[STATE.actionStepCount];
+        }
+        return '';
+      }
+      return '';
+    }
 
-      resetAll();
+    /**
+     * テキストバークリック時にプリセット言葉をセットする（送信はボタンで行う）
+     */
+    function populatePresetOnInputClick() {
+      if (STATE.isRestMode || STATE.isWaitingAi || STATE.isCompleted) return;
+      const input = document.getElementById('messageInput');
+      if (!input) return;
+
+      // 既に入力文字がある場合はユーザーの入力・編集内容を保護する
+      if (input.value.trim() !== '') return;
+
+      const preset = getNextPresetUserInput();
+      if (preset) {
+        input.value = preset;
+        autoResizeTextarea(input);
+      }
     }
 
     /* ───────────────────────────────────────────────────────────────────────
-     * PHASE SWITCHING
-     * ─────────────────────────────────────────────────────────────────────── */
-    function setPhase(newPhase, announce = false) {
-      STATE.phase = newPhase;
-      const theme = THEMES[newPhase];
-
-      const appRoot = document.getElementById('appRoot');
-      appRoot.style.backgroundColor = theme.appBg;
-
-      const phaseBadge = document.getElementById('phaseBadge');
-      phaseBadge.textContent = theme.badge;
-      phaseBadge.className = `text-[10px] font-semibold px-2 py-0.5 rounded-full ${theme.badgeClass}`;
-      document.getElementById('headerSubtitle').textContent = theme.subtitle;
-
-      for (let i = 1; i <= 3; i++) {
-        const tab = document.getElementById(`stepTab-${i}`);
-        const badge = document.getElementById(`tabBadge-${i}`);
-        if (i === newPhase) {
-          tab.className = `group flex flex-col items-center py-1 px-1 rounded-xl transition-all duration-300 text-center ${theme.activeTabBg}`;
-          badge.className = `w-3.5 h-3.5 rounded-full ${theme.btnSendBg.split(' ')[0]} text-white flex items-center justify-center text-[9px] font-bold shadow-xs`;
-          badge.innerHTML = i;
-        } else if (i < newPhase) {
-          tab.className = `group flex flex-col items-center py-1 px-1 rounded-xl transition-all duration-300 text-center bg-white/70 border border-slate-200 text-slate-500`;
-          badge.className = `w-3.5 h-3.5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[9px] font-bold`;
-          badge.innerHTML = '✓';
-        } else {
-          tab.className = `group flex flex-col items-center py-1 px-1 rounded-xl transition-all duration-300 text-center ${theme.inactiveTabBg}`;
-          badge.className = `w-3.5 h-3.5 rounded-full bg-slate-300 text-slate-600 flex items-center justify-center text-[9px]`;
-          badge.innerHTML = i;
-        }
-      }
-
-      const btnSend = document.getElementById('btnSend');
-      btnSend.className = `flex items-center space-x-1 px-3.5 py-2.5 rounded-2xl ${theme.btnSendBg} text-white font-bold text-xs transition shrink-0 active:scale-95 disabled:opacity-50`;
-
-      const avatar = document.getElementById('statusAvatar');
-      avatar.className = `w-8 h-8 rounded-full bg-gradient-to-tr ${theme.avatarGrad} flex items-center justify-center text-white shadow-sm shrink-0`;
-
-      if (!STATE.isRestMode) {
-        document.getElementById('messageInput').placeholder = theme.inputPlaceholder;
-      }
-
-      if (announce) {
-        if (newPhase === 2) {
-          appendMessage('ai', '気持ちを教えてくれてありがとう。ここからは【② 状況整理・直近トリアージ】に入ろう。\n明後日のB社面接に向けて、まずは今回の第一志望で何が起きたのかを無理のないペースで一緒に整理しよう。');
-        } else if (newPhase === 3) {
-          appendMessage('ai', '敗因の因数分解ができたね！ここからは【③ 再行動支援】として、今回の気づきを明後日のB社面接対策と個別推薦に繋げていこう！');
-        }
-      }
-
-      updateQuickChips();
-    }
-
-    /* ───────────────────────────────────────────────────────────────────────
-     * CHAT RENDERING & AUTO SCROLL
+     * 6. CHAT RENDERING & AUTO SCROLL
      * ─────────────────────────────────────────────────────────────────────── */
     function getCurrentTime() {
       const now = new Date();
@@ -687,23 +675,20 @@
       }
     }
 
-    function appendMessage(role, text, isHtml = false, customBadge = null) {
+    function appendMessage(role, text, isHtml = false) {
       const chatArea = document.getElementById('chatScrollArea');
       const time = getCurrentTime();
-      const theme = THEMES[STATE.phase];
 
       const wrapper = document.createElement('div');
       wrapper.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'} animate-slide-up items-end gap-2`;
 
       if (role === 'ai') {
-        const badgeHtml = customBadge ? `<span class="mb-1.5 inline-block text-[9px] font-bold px-2 py-0.5 rounded-full ${customBadge.className}">${customBadge.text}</span><br/>` : '';
         wrapper.innerHTML = `
-          <div class="w-7 h-7 rounded-full bg-gradient-to-tr ${theme.avatarGrad} flex items-center justify-center text-white shrink-0 shadow-xs mb-1">
+          <div class="w-7 h-7 rounded-full themed-gradient themed-avatar-shadow flex items-center justify-center text-white shrink-0 mb-1">
             ${ICONS.sparklesSm}
           </div>
           <div class="max-w-[85%] flex flex-col items-start">
-            <div class="bubble-ai px-3.5 py-2.5 ${theme.aiBubbleBg} text-slate-800 leading-relaxed text-xs sm:text-[13px] shadow-xs">
-              ${badgeHtml}
+            <div class="bubble-ai px-3.5 py-2.5 themed-ai-bubble text-slate-800 leading-relaxed text-xs sm:text-[13px] shadow-xs">
               ${isHtml ? text : escapeHtml(text).replace(/\n/g, '<br/>')}
             </div>
             <span class="text-[9px] text-slate-400 mt-0.5 ml-1">${time}</span>
@@ -712,7 +697,7 @@
       } else {
         wrapper.innerHTML = `
           <div class="max-w-[85%] flex flex-col items-end">
-            <div class="bubble-user px-3.5 py-2.5 ${theme.userBubbleBg} leading-relaxed text-xs sm:text-[13px] shadow-sm font-medium">
+            <div class="bubble-user px-3.5 py-2.5 themed-user-bubble text-white leading-relaxed text-xs sm:text-[13px] font-medium">
               ${escapeHtml(text).replace(/\n/g, '<br/>')}
             </div>
             <span class="text-[9px] text-slate-400 mt-0.5 mr-1">${time}</span>
@@ -729,15 +714,14 @@
 
     function showTypingIndicator() {
       const chatArea = document.getElementById('chatScrollArea');
-      const theme = THEMES[STATE.phase];
       const indicator = document.createElement('div');
       indicator.id = 'typingIndicator';
       indicator.className = 'flex justify-start items-center gap-2 animate-fade-in';
       indicator.innerHTML = `
-        <div class="w-7 h-7 rounded-full bg-gradient-to-tr ${theme.avatarGrad} flex items-center justify-center text-white shrink-0">
+        <div class="w-7 h-7 rounded-full themed-gradient flex items-center justify-center text-white shrink-0">
           ${ICONS.sparklesSm}
         </div>
-        <div class="bubble-ai px-4 py-2.5 bg-white border border-slate-100 rounded-2xl flex items-center space-x-1.5 shadow-xs">
+        <div class="bubble-ai px-4 py-2.5 themed-ai-bubble rounded-2xl flex items-center space-x-1.5 shadow-xs">
           <div class="w-2 h-2 rounded-full bg-slate-400 typing-dot"></div>
           <div class="w-2 h-2 rounded-full bg-slate-400 typing-dot"></div>
           <div class="w-2 h-2 rounded-full bg-slate-400 typing-dot"></div>
@@ -752,63 +736,69 @@
       if (indicator) indicator.remove();
     }
 
-    /* ─── QUICK CHIPS UPDATE ─── */
-    function updateQuickChips() {
-      const chipBar = document.getElementById('quickReplyBar');
-      chipBar.innerHTML = '';
+    /* ───────────────────────────────────────────────────────────────────────
+     * 7. REST MODE (休養着地)
+     * ─────────────────────────────────────────────────────────────────────── */
+    function renderRestLandingCard() {
+      const chatArea = document.getElementById('chatScrollArea');
+      const card = document.createElement('div');
+      card.id = 'restLandingCard';
+      card.className = 'w-full my-3 p-4 bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl shadow-md animate-pop-card space-y-3';
 
-      if (STATE.isRestMode) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 border border-emerald-300 text-emerald-800 hover:bg-emerald-100 transition active:scale-95';
-        btn.innerHTML = '🔄 最初からやり直す（リセット）';
-        btn.onclick = () => resetAll();
-        chipBar.appendChild(btn);
-        return;
-      }
+      card.innerHTML = `
+        <div class="flex items-center justify-between border-b border-emerald-200 pb-2">
+          <div class="flex items-center space-x-1.5 text-emerald-900 font-bold text-xs">
+            <span class="text-sm">🌿</span>
+            <span>今日はゆっくり心と体を休めよう</span>
+          </div>
+          <span class="text-[9px] font-bold bg-emerald-200 text-emerald-900 px-2 py-0.5 rounded-full">休養中</span>
+        </div>
 
-      const currentChips = QUICK_CHIPS[STATE.scenario];
-      let chips = [];
-      if (STATE.phase === 1) chips = currentChips.phase1;
-      else if (STATE.phase === 2) chips = currentChips.phase2;
-      else if (STATE.phase === 3) chips = currentChips.phase3;
+        <p class="text-[11px] text-emerald-800 leading-relaxed">
+          分析や対策は一切進めません。4年間の努力が否定されたように感じて苦しい今、最優先すべきは<strong>「心と体を守り、充電すること」</strong>です。
+        </p>
 
-      chips.forEach(chip => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium border transition-all active:scale-95 shadow-xs flex items-center space-x-1 ${
-          STATE.phase === 1 
-            ? 'bg-orange-50/90 border-orange-200 text-orange-800 hover:bg-orange-100'
-            : STATE.phase === 2
-            ? 'bg-blue-50/90 border-blue-200 text-blue-800 hover:bg-blue-100'
-            : 'bg-emerald-50/90 border-emerald-200 text-emerald-800 hover:bg-emerald-100'
-        }`;
-        btn.innerHTML = `<span>${chip.label}</span>`;
-        btn.onclick = () => {
-          sendUserMessage(chip.text);
-        };
-        chipBar.appendChild(btn);
-      });
+        <div class="bg-white/80 p-2.5 rounded-xl border border-emerald-100 space-y-1 text-[10.5px] text-emerald-900">
+          <div class="font-bold flex items-center space-x-1">
+            <span>🛌</span><span>今日のおすすめの過ごし方：</span>
+          </div>
+          <ul class="list-disc pl-4 space-y-0.5 text-emerald-800">
+            <li>画面を閉じて、あたたかいお茶や白湯を飲む</li>
+            <li>部屋を暗くして、毛布にくるまって深呼吸する</li>
+            <li>今後の選考予定がなくても焦る必要は絶対にありません</li>
+          </ul>
+        </div>
+
+        <div class="pt-1">
+          <button onclick="resetAll()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition active:scale-95 text-center flex items-center justify-center space-x-1">
+            <span>🔄</span>
+            <span>心が落ち着いたら再開する</span>
+          </button>
+        </div>
+      `;
+
+      chatArea.appendChild(card);
+      scrollChatToElement(card);
     }
 
-    /* ───────────────────────────────────────────────────────────────────────
-     * 2. (1) 休養・低負荷着地モード
-     * ─────────────────────────────────────────────────────────────────────── */
     function enterRestMode() {
       STATE.isRestMode = true;
-      stopAutoDemo();
 
       const banner = document.getElementById('restModeBanner');
       if (banner) banner.classList.remove('hidden');
 
       const messageInput = document.getElementById('messageInput');
-      messageInput.placeholder = '🌿 現在は休養モード中です。画面を閉じて体を休めてね';
-      messageInput.disabled = true;
+      if (messageInput) {
+        messageInput.value = '';
+        autoResizeTextarea(messageInput);
+        messageInput.placeholder = '🌿 今は休む時間です。画面を閉じて体を休めてね';
+        messageInput.disabled = true;
+      }
 
       const btnSend = document.getElementById('btnSend');
-      btnSend.disabled = true;
+      if (btnSend) btnSend.disabled = true;
 
-      updateQuickChips();
+      renderRestLandingCard();
     }
 
     function exitRestMode() {
@@ -817,214 +807,312 @@
       if (banner) banner.classList.add('hidden');
 
       const messageInput = document.getElementById('messageInput');
-      messageInput.disabled = false;
-      messageInput.placeholder = THEMES[STATE.phase].inputPlaceholder;
+      if (messageInput) {
+        messageInput.disabled = false;
+        updateInputPlaceholder();
+      }
 
       const btnSend = document.getElementById('btnSend');
-      btnSend.disabled = false;
+      if (btnSend) btnSend.disabled = false;
 
-      updateQuickChips();
+      const landingCard = document.getElementById('restLandingCard');
+      if (landingCard) landingCard.remove();
     }
 
     /* ───────────────────────────────────────────────────────────────────────
-     * USER INTERACTION
+     * 8. DIALOGUE & PHASE TRANSITION ENGINE
      * ─────────────────────────────────────────────────────────────────────── */
     function handleSend() {
-      if (STATE.isRestMode) return;
+      if (STATE.isRestMode || STATE.isWaitingAi || STATE.isCompleted) return;
       const input = document.getElementById('messageInput');
       const text = input.value.trim();
-      if (!text || STATE.isWaitingAi) return;
+      if (!text) return;
+
       input.value = '';
+      autoResizeTextarea(input);
       sendUserMessage(text);
+    }
+
+    function wait(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    /**
+     * 自由入力時にも自然な傾聴返答を生成しつつ、5回目の吐き出しまで寄り添う
+     */
+    function buildPhase1EmpathyReply(text, count) {
+      if (count >= PHASE_CONFIG.emotionDumpTarget) {
+        return PHASE1_EMPATHY_REPLIES[PHASE_CONFIG.emotionDumpTarget - 1];
+      }
+
+      // プリセット入力と一致、あるいは特定回数に応じた自然な返答
+      const baseReply = PHASE1_EMPATHY_REPLIES[count - 1];
+      if (PRESET_USER_INPUTS.phase1.includes(text)) {
+        return baseReply;
+      }
+
+      // 自由入力へのキーワード寄り添い
+      if (text.includes('4年間') || text.includes('否定') || text.includes('やめたい')) {
+        return PHASE1_EMPATHY_REPLIES[0];
+      }
+      if (text.includes('親') || text.includes('友達') || text.includes('恥ずかし')) {
+        return PHASE1_EMPATHY_REPLIES[1];
+      }
+      if (text.includes('ゼロ') || text.includes('気力') || text.includes('選考')) {
+        return PHASE1_EMPATHY_REPLIES[2];
+      }
+      if (text.includes('無駄') || text.includes('怖') || text.includes('必要')) {
+        return PHASE1_EMPATHY_REPLIES[3];
+      }
+
+      return baseReply;
     }
 
     async function sendUserMessage(text) {
       appendMessage('user', text);
       STATE.isWaitingAi = true;
-      showTypingIndicator();
+      const btnSend = document.getElementById('btnSend');
+      if (btnSend) btnSend.disabled = true;
 
-      await new Promise(r => setTimeout(r, 700 + Math.random() * 300));
+      showTypingIndicator();
+      await wait(750 + Math.random() * 300);
       removeTypingIndicator();
 
-      const steps = STATE.scenario === 'A' ? patternASteps : patternBSteps;
-      
-      // 休養判定
-      if (text.includes('泥のように休') || text.includes('息抜きして明日から')) {
-        const restStep = steps.find(s => s.id.includes('rest'));
-        if (restStep) {
-          appendMessage('ai', restStep.text, false, restStep.badge);
-          enterRestMode();
-          STATE.isWaitingAi = false;
-          return;
-        }
+      // 明示的な休養ワードが含まれた場合のみ休養モードへ
+      if (
+        text.includes('泥のように休') ||
+        text.includes('画面を閉じて寝る') ||
+        text.includes('今日はもう休みたい')
+      ) {
+        appendMessage(
+          'ai',
+          '無理しないでね。今日は画面を閉じて、少しでも体を休めよう。\n\n今後の選考がなくて焦るかもしれないけれど、今はエネルギーを充電することが最優先だよ。また話したくなったら、いつでもここで待っているよ。'
+        );
+        enterRestMode();
+        STATE.isWaitingAi = false;
+        return;
       }
 
-      // Check if user text matches an existing step text
-      const matchedIdx = steps.findIndex(s => s.sender === 'user' && s.text.trim() === text.trim());
-      if (matchedIdx !== -1 && matchedIdx + 1 < steps.length) {
-        const nextAiStep = steps[matchedIdx + 1];
-        if (nextAiStep.sender === 'ai') {
-          if (nextAiStep.phase !== STATE.phase) {
-            setPhase(nextAiStep.phase, false);
-          }
-          appendMessage('ai', nextAiStep.text, false, nextAiStep.badge);
-          if (nextAiStep.choices) {
-            renderInlineChoices(nextAiStep.choices);
-          }
-          if (nextAiStep.card) {
-            renderCardByStep(nextAiStep.card);
-          }
-          STATE.isWaitingAi = false;
-          updateQuickChips();
-          return;
-        }
-      }
-
-      // Default fallback response
-      let reply = '気持ちを教えてくれてありがとう。一歩ずつ、あなたのペースで整理していこうね。';
-      let badge = null;
-
+      /* ─── PHASE 1: 感情受容 (5回の感情吐き出しで強制的に状況整理へ移行) ─── */
       if (STATE.phase === 1) {
-        if (text.includes('4年間') || text.includes('否定') || text.includes('やめたい')) {
-          badge = { text: '🧡 メンタルケア：深い自責と絶望感を受容', className: 'bg-rose-100 text-rose-700 border border-rose-200' };
-          reply = '【絶対にあなたが悪いんじゃないよ】\n4年間のすべてを否定されたように感じるの、本当に無理もないよ。今は前なんて向かなくていい。その悔しさと絶望を、ここにそのまま吐き出してね。';
-        } else {
-          // ワンクッションペース確認へ促す
-          const step05 = steps.find(s => s.choices);
-          if (step05) {
-            appendMessage('ai', step05.text, false, step05.badge);
-            renderInlineChoices(step05.choices);
-            STATE.isWaitingAi = false;
-            updateQuickChips();
-            return;
-          }
-        }
-      } else if (STATE.phase === 2) {
-        if (text.includes('カフェ') || text.includes('ES') || text.includes('ガクチカ')) {
-          reply = '「カフェでの新人離職率を下げるマニュアル作成」、素晴らしいガクチカだよ！役員面接でどこに詰まってしまったと感じたか教えてくれる？';
-        } else if (text.includes('理念') || text.includes('逆質問') || text.includes('詰まった')) {
-          setPhase(3, false);
-          const lastStep = steps[steps.length - 1];
-          appendMessage('ai', lastStep.text, false, lastStep.badge);
-          renderCardByStep(lastStep.card);
+        STATE.emotionDumpCount += 1;
+        const count = STATE.emotionDumpCount;
+        const target = PHASE_CONFIG.emotionDumpTarget;
+
+        if (count < target) {
+          // 1〜4回目：次のフェーズの色へ向けて徐々に色を変化 (1.2, 1.4, 1.6, 1.8)
+          const nextColorPos = 1 + (count / target);
+          animateThemeTo(nextColorPos, 950);
+
+          const reply = buildPhase1EmpathyReply(text, count);
+          appendMessage('ai', reply);
+
           STATE.isWaitingAi = false;
-          updateQuickChips();
+          if (btnSend) btnSend.disabled = false;
+          return;
+        } else {
+          // 5回目：まず5回目の感情を深く受容し、その直後に同意なしで強制的に状況整理（Phase 2）へ移行
+          const fifthEmpathy = buildPhase1EmpathyReply(text, count);
+          // 受容時点ではまだ9割方移行した色にし、フェーズ移行の瞬間に完全なフェーズ2の色(2.0)にする
+          animateThemeTo(1.92, 600);
+          appendMessage('ai', fifthEmpathy);
+
+          await wait(700);
+          showTypingIndicator();
+          await wait(1100);
+          removeTypingIndicator();
+
+          // 強制フェーズ移行（完全にフェーズ2の色になる）
+          STATE.phase = 2;
+          animateThemeTo(2.0, 1000);
+          updateInputPlaceholder();
+          appendMessage('ai', PHASE2_TRANSITION_MESSAGE);
+
+          STATE.isWaitingAi = false;
+          if (btnSend) btnSend.disabled = false;
           return;
         }
       }
 
-      appendMessage('ai', reply, false, badge);
+      /* ─── PHASE 2: 状況整理 (ES・面接振り返り2回 ＋ 自己理解質問4回 -> Phase 3へ移行) ─── */
+      if (STATE.phase === 2) {
+        STATE.analysisStepCount += 1;
+        const stepCount = STATE.analysisStepCount;
+
+        if (stepCount < PHASE_CONFIG.analysisTarget) {
+          // Phase 2の進行に合わせて、ブルーからエメラルドへ徐々に色を変化 (2.167 -> 2.833)
+          const nextColorPos = 2 + (stepCount / PHASE_CONFIG.analysisTarget);
+          animateThemeTo(nextColorPos, 950);
+
+          const reply = PHASE2_ANALYSIS_REPLIES[stepCount - 1] || PHASE2_ANALYSIS_REPLIES[PHASE2_ANALYSIS_REPLIES.length - 1];
+          appendMessage('ai', reply);
+
+          STATE.isWaitingAi = false;
+          if (btnSend) btnSend.disabled = false;
+          return;
+        } else {
+          // Phase 3へ切り替わる瞬間に、完全にフェーズ3の色(3.0)へ移行する
+          STATE.phase = 3;
+          animateThemeTo(3.0, 1000);
+          updateInputPlaceholder();
+
+          const summaryReply =
+            'たくさんあなた自身のことを教えてくれて本当にありがとう！\n' +
+            '「困っている人に寄り添い、相手の目線で工夫して笑顔になってもらえる時間が好き」「ルールや数字の押し付けではなく、工夫できる余白の中で『ありがとう』を近くで感じたい」――あなたの大切な価値観が全部くっきり見えてきたよ。\n\n' +
+            '今回の失敗は能力不足ではなく、あなたのその温かな強み・価値観とトップダウン型企業の相性が合わなかっただけなんだ。これまでの会話からまとめた【状況整理メモ】と【あなたに合うおすすめ企業】を整理したよ！';
+          appendMessage('ai', summaryReply);
+
+          renderCardByStep({ type: 'patternA_results' });
+
+          STATE.isWaitingAi = false;
+          if (btnSend) btnSend.disabled = false;
+          return;
+        }
+      }
+
+      /* ─── PHASE 3: 再行動支援 ─── */
+      STATE.actionStepCount += 1;
+      if (STATE.actionStepCount >= PRESET_USER_INPUTS.phase3.length) {
+        appendMessage(
+          'ai',
+          'こちらこそ、つらい気持ちを打ち明けてくれて本当にありがとう。\n' +
+          '自分の好きなことや大切にしている価値観を言葉にできた今のあなたなら、きっとあなたらしく輝ける場所が見つかるよ。\n\n' +
+          'いつでもあなたの味方だからね。無理しすぎず、あなたのペースで一歩ずつ進んでいこう！'
+        );
+        await wait(600);
+        completeRoleplay();
+        STATE.isWaitingAi = false;
+        return;
+      }
+
+      if (text.includes('C社') || text.includes('詳しく') || text.includes('求人')) {
+        appendMessage(
+          'ai',
+          '推薦企業C社（ITソリューション）は、形式的なスローガンの暗唱よりも「相手の目線に立って、現場で工夫しながら寄り添う力」を一番大切にしている自律分散型の組織だよ。\n\nさっき話してくれた「友だちの相談に乗って一緒に整理する時間」や「工夫できる余白」ともぴったり重なっているんだ。下のカードの「求人詳細」や「C社 面接シミュレーション」もぜひ試してみてね！'
+        );
+      } else if (text.includes('模擬') || text.includes('面接') || text.includes('練習')) {
+        appendMessage('ai', 'よし、推薦企業C社を想定した面接シミュレーションを始めてみよう！');
+        await wait(400);
+        startMockInterview();
+      } else {
+        appendMessage(
+          'ai',
+          'その前向きな一歩、本当にすごいよ！あなたの「相手に寄り添いながら工夫して支える力」は、必ず必要としてくれる場所があるからね。\n\n気になることがあれば何でも相談してね。面接シミュレーションもいつでも試せるよ！'
+        );
+      }
+
       STATE.isWaitingAi = false;
-      updateQuickChips();
+      if (btnSend) btnSend.disabled = false;
     }
 
-    /* ─── 2. (2) インライン選択肢描画（ワンクッション） ─── */
-    function renderInlineChoices(choices) {
+    /**
+     * ロールプレイ完了時の処理（終了カード・バナー表示・入力ロック）
+     */
+    function completeRoleplay() {
+      if (STATE.isCompleted) return;
+      STATE.isCompleted = true;
+
+      const banner = document.getElementById('sessionCompleteBanner');
+      if (banner) banner.classList.remove('hidden');
+
+      const messageInput = document.getElementById('messageInput');
+      if (messageInput) {
+        messageInput.value = '';
+        autoResizeTextarea(messageInput);
+        messageInput.placeholder = '✨ ロールプレイは終了しました。「リセット」からやり直せます';
+        messageInput.disabled = true;
+      }
+
+      const btnSend = document.getElementById('btnSend');
+      if (btnSend) btnSend.disabled = true;
+
+      const btnMic = document.getElementById('btnMic');
+      if (btnMic) btnMic.disabled = true;
+
+      renderRoleplayCompleteCard();
+    }
+
+    function renderRoleplayCompleteCard() {
       const chatArea = document.getElementById('chatScrollArea');
-      const triggerWrapper = document.createElement('div');
-      triggerWrapper.className = 'w-full my-2.5 p-3 bg-white/95 rounded-2xl border border-orange-200 shadow-sm animate-slide-up space-y-2';
-      triggerWrapper.id = 'inlineChoicesContainer';
-      
-      triggerWrapper.innerHTML = `
-        <div class="flex items-center space-x-1.5 text-orange-800 font-bold text-xs">
-          <span>👇</span>
-          <span>これからの過ごし方を選んでみてね（あなたのペースでOK）：</span>
+      if (!chatArea) return;
+      const existing = document.getElementById('roleplayCompleteCard');
+      if (existing) existing.remove();
+
+      const card = document.createElement('div');
+      card.id = 'roleplayCompleteCard';
+      card.className = 'w-full my-4 p-4 bg-gradient-to-br from-emerald-50 via-teal-50 to-sky-50 border-2 border-emerald-300 rounded-2xl shadow-lg animate-pop-card space-y-3';
+      card.innerHTML = `
+        <div class="flex items-center justify-between border-b border-emerald-200 pb-2.5">
+          <div class="flex items-center space-x-1.5 text-emerald-900 font-extrabold text-xs">
+            <span class="text-base">🎉</span>
+            <span>本日のロールプレイ終了</span>
+          </div>
+          <span class="text-[9px] font-extrabold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">対話完了</span>
         </div>
-        <div class="flex flex-col gap-1.5" id="inlineChoicesList"></div>
+
+        <p class="text-[11px] text-slate-700 leading-relaxed">
+          用意された対話ステップはすべて完了しました。最後までお話しいただきありがとうございました！
+        </p>
+
+        <div class="bg-white/90 p-3 rounded-xl border border-emerald-100 space-y-1.5 text-[10.5px] text-slate-700">
+          <div class="font-bold text-emerald-800 flex items-center space-x-1">
+            <span>✅</span><span>今日の歩みのまとめ：</span>
+          </div>
+          <ul class="space-y-1 pl-1">
+            <li>・つらい感情や悔しさをそのまま吐き出して受け止めた</li>
+            <li>・就活だけでなく、好きなこと・大切にする価値観を整理した</li>
+            <li>・自分の強みと価値観に合う次の一歩が見つかった</li>
+          </ul>
+        </div>
+
+        <div class="pt-1">
+          <button onclick="resetAll()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs shadow-md transition active:scale-95 text-center flex items-center justify-center space-x-1.5">
+            <span>🔄</span>
+            <span>最初からもう一度体験する（リセット）</span>
+          </button>
+        </div>
       `;
 
-      const listContainer = triggerWrapper.querySelector('#inlineChoicesList');
-
-      choices.forEach((choice, idx) => {
-        const btn = document.createElement('button');
-        btn.id = `choice_btn_${idx}`;
-        const isContinue = choice.action === 'continue';
-        btn.className = `w-full text-left p-2.5 rounded-xl border text-xs font-semibold transition-all flex items-center justify-between ${
-          isContinue
-            ? 'bg-orange-50/90 border-orange-300 text-orange-900 hover:bg-orange-100'
-            : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
-        }`;
-        btn.innerHTML = `
-          <span>${choice.label}</span>
-          <span class="text-[10px] ${isContinue ? 'text-orange-600' : 'text-slate-400'} font-bold">選択 ➔</span>
-        `;
-        btn.onclick = () => {
-          btn.classList.add('chip-selected-animate');
-          setTimeout(() => {
-            triggerWrapper.remove();
-            handleChoiceClick(choice);
-          }, 300);
-        };
-        listContainer.appendChild(btn);
-      });
-
-      chatArea.appendChild(triggerWrapper);
-      scrollChatToElement(triggerWrapper);
+      chatArea.appendChild(card);
+      scrollChatToElement(card);
     }
 
-    function handleChoiceClick(choice) {
-      if (choice.action === '休養') {
-        appendMessage('user', choice.text);
+    /* ───────────────────────────────────────────────────────────────────────
+     * 9. RESULT CARDS & MODALS
+     * ─────────────────────────────────────────────────────────────────────── */
+    function renderCardByStep(cardData) {
+      if (cardData.type === 'patternA_results') {
+        renderRealtimeStructureCardPatternA();
         setTimeout(() => {
-          const steps = STATE.scenario === 'A' ? patternASteps : patternBSteps;
-          const restStep = steps.find(s => s.id.includes('rest'));
-          if (restStep) {
-            appendMessage('ai', restStep.text, false, restStep.badge);
-          }
-          enterRestMode();
-        }, 500);
-      } else {
-        appendMessage('user', choice.text);
-        setTimeout(() => {
-          setPhase(2, false);
-          const steps = STATE.scenario === 'A' ? patternASteps : patternBSteps;
-          const target = steps.find(s => s.id === choice.nextStepId) || steps.find(s => s.phase === 2 && s.sender === 'ai');
-          if (target) {
-            appendMessage('ai', target.text, false, target.badge);
-          }
-          updateQuickChips();
+          renderModule3ActionCardPatternA();
         }, 700);
       }
     }
 
-    /* ───────────────────────────────────────────────────────────────────────
-     * 2. (4) 根拠を明示したカード描画
-     * ─────────────────────────────────────────────────────────────────────── */
-    function renderCardByStep(cardData) {
-      if (cardData.type === 'patternA_results' || cardData.type === 'analysisAndAction') {
-        renderRealtimeStructureCardPatternA();
-        setTimeout(() => {
-          renderModule3ActionCardPatternA();
-        }, 800);
-      } else if (cardData.type === 'patternB_results') {
-        renderRealtimeStructureCardPatternB();
-      }
-    }
-
-    // パターンA：失敗構造化メモ ＆ 自己分析アップデート（根拠の明示つき）
     function renderRealtimeStructureCardPatternA() {
       const chatArea = document.getElementById('chatScrollArea');
       const card = document.createElement('div');
       card.className = 'w-full my-3 p-4 bg-gradient-to-br from-indigo-50 via-sky-50 to-emerald-50 rounded-2xl border-2 border-indigo-200 shadow-md animate-pop-card space-y-3';
-      
+
       card.innerHTML = `
         <div class="flex items-center justify-between border-b border-indigo-200/80 pb-2">
           <div class="flex items-center space-x-1.5 text-indigo-900 font-bold text-xs">
             <span class="text-sm">⚡</span>
-            <span>失敗構造化メモ ＆ 自己分析アップデート</span>
+            <span>あなたの状況整理メモ ＆ 強みの再発見</span>
           </div>
-          <span class="text-[9px] font-extrabold bg-indigo-600 text-white px-2 py-0.5 rounded-full animate-pulse-subtle">リアルタイム自動生成</span>
+          <span class="text-[9px] font-extrabold bg-indigo-600 text-white px-2 py-0.5 rounded-full animate-pulse-subtle">整理完了</span>
         </div>
 
-        <!-- ユーザー発言との根拠紐づけ（★要件(4)） -->
+        <!-- ユーザー発言との根拠紐づけ -->
         <div class="bg-amber-50/90 p-2.5 rounded-xl border border-amber-200 space-y-1">
           <div class="flex items-center space-x-1 text-amber-900 font-bold text-[11px]">
             <span>💡</span>
-            <span>あなたの会話発言からの抽出根拠：</span>
+            <span>あなたのお話から見つかったポイント：</span>
           </div>
           <ul class="text-[10.5px] text-amber-900/90 pl-3 list-disc space-y-0.5 leading-relaxed">
-            <li><strong>発言根拠①</strong>：「カフェでの新人離職率を下げるマニュアル作成・教育経験」</li>
-            <li><strong>発言根拠②</strong>：「役員面接で企業理念の深掘り・体現プロセスに詰まった点」</li>
+            <li><strong>エピソード①</strong>：「カフェでの新人離職率を下げるマニュアル作成・教育経験」</li>
+            <li><strong>エピソード②</strong>：「役員面接で企業理念の深掘り・体現プロセスに詰まった点」</li>
+            <li><strong>好きなこと・価値観</strong>：「友だちの相談に寄り添って一緒に整理する時間／相手の目線で工夫できる余白」</li>
           </ul>
         </div>
 
@@ -1032,11 +1120,11 @@
         <div class="bg-white/95 p-3 rounded-xl border border-indigo-100 shadow-2xs space-y-1">
           <div class="flex items-center space-x-1 text-rose-700 font-bold text-[11px]">
             <span>🎯</span>
-            <span>1. 今回の敗因構造化（アンマッチの因数分解）</span>
+            <span>1. うまくいかなかった本当の理由</span>
           </div>
           <p class="text-[11px] text-slate-700 leading-relaxed pl-1">
-            ❌ <strong>誤った自己否定</strong>：「自分の全人格や熱意が足りなかった」<br/>
-            ⭕ <strong>構造的な真因</strong>：<strong>「理念重視・トップダウン型企業に対する、形式的な理念回答」</strong>。理念のお題目を語ってしまい、あなたの最大の強みである『現場の泥臭い課題解決プロセス』と結びつけられなかったこと。
+            ❌ <strong>誤った思い込み</strong>：「自分の全人格や熱意が足りなかった」<br/>
+            ⭕ <strong>本当の理由</strong>：<strong>「理念重視・トップダウン型企業に対する、形式的な理念回答」</strong>。理念のお題目を語ってしまい、あなたの最大の強みである『現場の泥臭い課題解決プロセス』と結びつけられなかったこと。
           </p>
         </div>
 
@@ -1044,18 +1132,18 @@
         <div class="bg-white/95 p-3 rounded-xl border border-indigo-100 shadow-2xs space-y-1">
           <div class="flex items-center space-x-1 text-emerald-700 font-bold text-[11px]">
             <span>💎</span>
-            <span>2. アップデートされた自己分析（真の強み）</span>
+            <span>2. これから活かせる本当の強み</span>
           </div>
           <p class="text-[11px] text-slate-700 leading-relaxed pl-1">
-            抽象的な企業理念への盲従よりも、<strong>「現場の生々しい課題に寄り添い、具体的なプロセスを泥臭く改善して人を自走させる伴走力」</strong>こそが、カフェ経験から証明されたあなたの唯一無二の武器。
+            抽象的な企業理念への盲従よりも、<strong>「現場の生々しい課題に寄り添い、具体的なプロセスを泥臭く改善して人を自走させる伴走力」</strong>こそが、カフェ経験から証明されたあなたの唯一無二の武器です。
           </p>
         </div>
 
-        <!-- 3. 検索軸・フィルターの自動更新 -->
+        <!-- 3. 企業探しの軸アップデート -->
         <div class="bg-white/95 p-3 rounded-xl border border-indigo-100 shadow-2xs space-y-1">
           <div class="flex items-center space-x-1 text-sky-700 font-bold text-[11px]">
             <span>🔄</span>
-            <span>3. 検索軸・フィルターの自動更新</span>
+            <span>3. あなたに合う企業の探し方</span>
           </div>
           <div class="pl-1 pt-0.5 flex flex-wrap gap-1.5 text-[10px]">
             <span class="bg-rose-100 text-rose-800 px-2 py-0.5 rounded font-semibold line-through">理念重視・トップダウン型</span>
@@ -1071,38 +1159,65 @@
       scrollChatToElement(card);
     }
 
-    // パターンA：モジュール3（明後日B社面接対策 ＆ 個別推薦求人）
     function renderModule3ActionCardPatternA() {
       const chatArea = document.getElementById('chatScrollArea');
       const card = document.createElement('div');
       card.className = 'w-full my-3 p-4 bg-gradient-to-br from-emerald-600 via-teal-700 to-slate-900 text-white rounded-2xl shadow-xl animate-pop-card space-y-3';
-      
+
       card.innerHTML = `
         <div class="flex items-center justify-between border-b border-emerald-400/40 pb-2">
           <div class="flex items-center space-x-1.5 font-extrabold text-xs text-yellow-300">
             <span class="text-sm">🏁</span>
-            <span>モジュール3：直近対策 ＆ 個別伴走メニュー（根拠連動）</span>
+            <span>ゼロからの再スタート ＆ 個別おすすめ提案</span>
           </div>
-          <span class="text-[9px] font-bold bg-yellow-400 text-slate-900 px-2 py-0.5 rounded-full shadow-xs">直近B社連動</span>
+          <span class="text-[9px] font-bold bg-yellow-400 text-slate-900 px-2 py-0.5 rounded-full shadow-xs">あなた向け</span>
         </div>
 
-        <!-- 明後日のB社面接に向けた直近対策（発言根拠連動） -->
+        <!-- 🔗 提案の根拠リンク -->
+        <div class="bg-amber-400/20 border-2 border-amber-300/80 rounded-xl p-3 backdrop-blur-md space-y-2">
+          <div class="flex items-center space-x-1.5 text-amber-200 font-extrabold text-[11px]">
+            <span class="text-xs">🔗</span>
+            <span>なぜこの企業・対策をおすすめするのか？</span>
+          </div>
+          <div class="space-y-1.5 text-[10.5px]">
+            <div class="bg-black/35 p-2 rounded-lg border border-white/10">
+              <div class="text-amber-300 font-bold mb-0.5 flex items-center space-x-1">
+                <span>💬</span>
+                <span>さっき話してくれた2つのこと：</span>
+              </div>
+              <ul class="list-disc pl-4 space-y-0.5 text-slate-200 leading-snug">
+                <li>「カフェでの新人教育・マニュアル作成で離職率改善」</li>
+                <li>「役員面接の理念深掘りで形式的なことしか言えず詰まった」</li>
+              </ul>
+            </div>
+            <div class="bg-black/35 p-2 rounded-lg border border-white/10">
+              <div class="text-emerald-300 font-bold mb-0.5 flex items-center space-x-1">
+                <span>🎯</span>
+                <span>つながりの解説：</span>
+              </div>
+              <p class="text-slate-200 leading-snug">
+                形式的な理念暗唱ではなく、あなたの真の強みである<strong>『現場の泥臭い課題解決プロセスと伴走力』</strong>をそのまま評価する企業文化（C社）と、理念を現場アクションに接続する逆転問答構成を選びました。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 想定問答・逆質問 -->
         <div class="bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/20 space-y-2">
           <div class="flex items-center justify-between">
             <span class="font-bold text-xs text-emerald-200 flex items-center space-x-1">
               <span>🎯</span>
-              <span>明後日（B社面接）の想定問答 ＆ 逆質問リスト</span>
+              <span>次に活かせる想定問答 ＆ 逆質問テンプレート</span>
             </span>
-            <span class="text-[9px] bg-amber-400 text-slate-900 font-bold px-1.5 py-0.5 rounded">明後日本番</span>
           </div>
           <div class="space-y-1.5 text-[11px] text-emerald-50">
             <p class="text-[10px] text-yellow-200 leading-tight">
-              ※前回の「理念深掘りで詰まった反省」を活かし、形式的な暗唱を排除した想定問答：
+              ※前回の「理念深掘りで詰まった反省」を活かし、形式的な暗唱をなくした答え方：
             </p>
             <ul class="list-disc pl-4 space-y-1 text-[10.5px] leading-relaxed">
               <li>
-                <strong>想定質問1</strong>：「なぜ御社の理念に共感したか？」<br/>
-                ➔ <em>「カフェで離職率を下げる際に実感した『現場ファーストで人に寄り添う大切さ』が、御社の〇〇理念と完全に一致しているからです」</em>と回答。
+                <strong>想定質問1</strong>：「なぜ理念に共感したか？」<br/>
+                ➔ <em>「カフェで離職率を下げる際に実感した『現場ファーストで人に寄り添う大切さ』が、御社の〇〇理念と一致しているからです」</em>と回答。
               </li>
               <li>
                 <strong>想定質問2</strong>：「指示待ちではなく自走できるか？」<br/>
@@ -1115,18 +1230,18 @@
           </div>
         </div>
 
-        <!-- アップデート軸に基づく個別推薦求人（発言根拠連動） -->
+        <!-- 個別推薦求人 -->
         <div class="bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/20 space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="font-bold text-xs text-emerald-200 flex items-center space-x-1">
               <span>🏢</span>
-              <span>個別推薦求人：C社（ITソリューション）</span>
+              <span>おすすめ企業：C社（ITソリューション）</span>
             </span>
             <span class="text-[9px] bg-emerald-400 text-slate-900 font-extrabold px-1.5 py-0.5 rounded">マッチ度 92%</span>
           </div>
           <div class="text-[11px] text-white space-y-1">
             <p class="text-[10.5px] text-emerald-100 leading-relaxed">
-              <strong>【推薦の根拠】</strong>：形式的な理念共感よりも「現場での課題解決・伴走力」を最重要視する自律分散型組織。あなたの「カフェでの新人教育・マニュアル改善の泥臭さ」がそのまま最大の選考武器になります。
+              <strong>【おすすめの理由】</strong>：持ち駒がゼロでも大丈夫。形式的な理念共感よりも「現場での課題解決・伴走力」を最重要視する自律分散型組織です。あなたの「カフェでの新人教育・マニュアル改善の経験」がそのまま最大の選考武器になります（特別選考パス付）。
             </p>
           </div>
         </div>
@@ -1135,7 +1250,7 @@
         <div class="pt-1 flex gap-2">
           <button id="btnStartMockInterview" onclick="startMockInterview()" class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-900 font-extrabold text-xs shadow-md transition active:scale-95 text-center flex items-center justify-center space-x-1">
             <span>🎯</span>
-            <span>面接シミュレーション開始 ➔</span>
+            <span>C社 面接シミュレーション ➔</span>
           </button>
           <button onclick="showJobDetailModal()" class="py-2 px-3 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs border border-white/30 transition active:scale-95 text-center">
             求人詳細
@@ -1147,194 +1262,66 @@
       scrollChatToElement(card);
     }
 
-    // パターンBカード
-    function renderRealtimeStructureCardPatternB() {
-      const chatArea = document.getElementById('chatScrollArea');
-      const card = document.createElement('div');
-      card.className = 'w-full my-3 p-4 bg-gradient-to-br from-indigo-50 via-sky-50 to-emerald-50 rounded-2xl border-2 border-indigo-200 shadow-md animate-pop-card space-y-3';
-      card.innerHTML = `
-        <div class="flex items-center justify-between border-b border-indigo-200/80 pb-2">
-          <div class="flex items-center space-x-1.5 text-indigo-900 font-bold text-xs">
-            <span class="text-sm">⚡</span>
-            <span>ES敗因構造化メモ ＆ 自己分析アップデート</span>
-          </div>
-          <span class="text-[9px] font-extrabold bg-blue-600 text-white px-2 py-0.5 rounded-full animate-pulse-subtle">リアルタイム自動生成</span>
-        </div>
-
-        <div class="bg-white/95 p-3 rounded-xl border border-indigo-100 shadow-2xs space-y-1">
-          <div class="flex items-center space-x-1 text-rose-700 font-bold text-[11px]">
-            <span>🎯</span>
-            <span>1. 今回の敗因構造化</span>
-          </div>
-          <p class="text-[11px] text-slate-700 leading-relaxed pl-1">
-            一般的な優等生的表現に終始し、独自の泥臭い「課題解決プロセス」が伝わっていなかったこと。
-          </p>
-        </div>
-
-        <div class="bg-white/95 p-3 rounded-xl border border-indigo-100 shadow-2xs space-y-1">
-          <div class="flex items-center space-x-1 text-emerald-700 font-bold text-[11px]">
-            <span>💎</span>
-            <span>2. アップデートされた強み</span>
-          </div>
-          <p class="text-[11px] text-slate-700 leading-relaxed pl-1">
-            抽象的な「協調性」を排し、<strong>「チームの摩擦を解消するファシリテーション力」</strong>として言語化。
-          </p>
-        </div>
-      `;
-      chatArea.appendChild(card);
-      scrollChatToElement(card);
-    }
-
     /* ───────────────────────────────────────────────────────────────────────
-     * 3. 宣言的ステップに基づくデモ自動再生エンジン
+     * 10. RESET & VOICE INPUT SIMULATION
      * ─────────────────────────────────────────────────────────────────────── */
-    function toggleAutoDemo() {
-      if (STATE.isDemoPlaying) {
-        pauseAutoDemo();
-      } else {
-        startAutoDemo();
-      }
-    }
-
-    function pauseAutoDemo() {
-      STATE.isDemoPlaying = false;
-      clearTimeout(STATE.demoTimer);
-      const btn = document.getElementById('btnAutoDemo');
-      const text = document.getElementById('demoBtnText');
-      const icon = document.getElementById('demoIcon');
-      if (btn) {
-        text.textContent = '再開';
-        icon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"/>';
-        btn.className = 'flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 transition active:scale-95 shadow-xs';
-      }
-    }
-
-    function stopAutoDemo() {
-      STATE.isDemoPlaying = false;
-      clearTimeout(STATE.demoTimer);
-      const btn = document.getElementById('btnAutoDemo');
-      const text = document.getElementById('demoBtnText');
-      const icon = document.getElementById('demoIcon');
-      if (btn) {
-        text.textContent = 'デモ再生';
-        icon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"/>';
-        btn.className = 'flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 transition active:scale-95 shadow-xs';
-      }
-    }
-
-    async function startAutoDemo() {
-      STATE.isDemoPlaying = true;
-      exitRestMode();
-
-      const btn = document.getElementById('btnAutoDemo');
-      const text = document.getElementById('demoBtnText');
-      const icon = document.getElementById('demoIcon');
-      if (btn) {
-        text.textContent = '一時停止';
-        icon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
-        btn.className = 'flex items-center space-x-1 px-2.5 py-1 rounded-full text-[11px] font-bold text-white bg-amber-600 hover:bg-amber-700 border border-amber-600 transition active:scale-95 shadow-xs';
-      }
-
-      resetAll(false);
-
-      const steps = STATE.scenario === 'A' ? patternASteps : patternBSteps;
-      
-      for (let i = 0; i < steps.length; i++) {
-        if (!STATE.isDemoPlaying) break;
-        const step = steps[i];
-
-        // 休養ステップは通常のフルデモ再生ではスキップ（整理して再行動するフローを実演）
-        if (step.isRestLanding) continue;
-
-        // フェーズ変更がある場合
-        if (step.phase !== STATE.phase) {
-          setPhase(step.phase, false);
-        }
-
-        // 表示ウェイト
-        await waitDemo(step.delay || 1500);
-        if (!STATE.isDemoPlaying) break;
-
-        if (step.sender === 'user') {
-          appendMessage('user', step.text);
-        } else {
-          appendMessage('ai', step.text, false, step.badge);
-        }
-
-        // 選択肢がある場合
-        if (step.choices && step.choices.length > 0) {
-          renderInlineChoices(step.choices);
-          await waitDemo(1800);
-          if (!STATE.isDemoPlaying) break;
-
-          // 自動デモでは「前を向いて整理する」側の選択肢をクリックシミュレート
-          const choiceBtn = document.getElementById('choice_btn_0');
-          if (choiceBtn) {
-            choiceBtn.click();
-            await waitDemo(800);
-          }
-        }
-
-        // カード描画がある場合
-        if (step.card) {
-          renderCardByStep(step.card);
-          await waitDemo(1200);
-        }
-      }
-
-      await waitDemo(800);
-      stopAutoDemo();
-    }
-
-    function waitDemo(ms) {
-      return new Promise((resolve) => {
-        STATE.demoTimer = setTimeout(resolve, ms);
-      });
-    }
-
-    /* ─── RESET ALL ─── */
-    function resetAll(showFirstAi = true) {
+    function resetAll() {
       exitRestMode();
       STATE.phase = 1;
+      STATE.emotionDumpCount = 0;
+      STATE.analysisStepCount = 0;
+      STATE.actionStepCount = 0;
       STATE.history = [];
-      document.getElementById('chatScrollArea').innerHTML = '';
-      setPhase(1, false);
+      STATE.isWaitingAi = false;
+      STATE.isCompleted = false;
 
-      if (showFirstAi) {
-        const steps = STATE.scenario === 'A' ? patternASteps : patternBSteps;
-        const firstStep = steps[0];
-        if (firstStep) {
-          appendMessage(firstStep.sender, firstStep.text, false, firstStep.badge);
-        }
+      const completeBanner = document.getElementById('sessionCompleteBanner');
+      if (completeBanner) completeBanner.classList.add('hidden');
+
+      const btnMic = document.getElementById('btnMic');
+      if (btnMic) btnMic.disabled = false;
+
+      const chatArea = document.getElementById('chatScrollArea');
+      if (chatArea) chatArea.innerHTML = '';
+
+      const input = document.getElementById('messageInput');
+      if (input) {
+        input.disabled = false;
+        input.value = '';
+        autoResizeTextarea(input);
       }
-      updateQuickChips();
+
+      const btnSend = document.getElementById('btnSend');
+      if (btnSend) btnSend.disabled = false;
+
+      animateThemeTo(1.0, 0);
+      updateInputPlaceholder();
+
+      appendMessage('ai', INITIAL_AI_MESSAGE);
     }
 
-    /* ─── SPEECH SIMULATION ─── */
     function simulateVoiceInput() {
-      if (STATE.isRestMode) return;
-      const demoVoiceTexts = [
-        '第一志望の最終面接で落ちて、大学4年間すべてを否定された気分でもう何もしたくない',
-        '明後日にB社面接もあるから、何がダメだったのか無理のない範囲で整理したい',
-        '役員面接で企業理念への深掘りを聞かれたとき、形式的なことしか言えず詰まってしまった',
-      ];
-      const randomText = demoVoiceTexts[Math.floor(Math.random() * demoVoiceTexts.length)];
-      
+      if (STATE.isRestMode || STATE.isWaitingAi || STATE.isCompleted) return;
+      const preset = getNextPresetUserInput();
+      if (!preset) return;
+
       const input = document.getElementById('messageInput');
       input.value = '';
+      autoResizeTextarea(input);
       let i = 0;
       const timer = setInterval(() => {
-        if (i < randomText.length) {
-          input.value += randomText[i];
+        if (i < preset.length) {
+          input.value += preset[i];
+          autoResizeTextarea(input);
           i++;
         } else {
           clearInterval(timer);
         }
-      }, 35);
+      }, 28);
     }
 
     function escapeHtml(str) {
-      return str.replace(/[&<>'"]/g, 
+      return str.replace(/[&<>'"]/g,
         tag => ({
           '&': '&amp;',
           '<': '&lt;',
@@ -1346,19 +1333,23 @@
     }
 
     /* ───────────────────────────────────────────────────────────────────────
-     * MOCK INTERVIEW SIMULATION (inline chat)
+     * 11. MOCK INTERVIEW SIMULATION
      * ─────────────────────────────────────────────────────────────────────── */
     async function startMockInterview() {
       const btn = document.getElementById('btnStartMockInterview');
-      if (btn) { btn.disabled = true; btn.style.opacity = '0.5'; btn.textContent = '⏳ シミュレーション中…'; }
+      if (btn) {
+        btn.disabled = true;
+        btn.style.opacity = '0.5';
+        btn.textContent = '⏳ シミュレーション中…';
+      }
 
-      appendMessage('ai', '【🎯 面接シミュレーション開始】\n推薦企業C社（自律分散型組織）の面接を想定した模擬問答を始めるよ！\n前回の「理念深掘りで詰まった反省」を活かして答えてみてね。');
+      appendMessage('ai', '【🎯 面接シミュレーション開始】\nおすすめ企業C社（自律分散型組織）の面接を想定した模擬問答を始めるよ！\n前回の「理念深掘りで詰まった反省」を活かして答えてみてね。');
 
-      await new Promise(r => setTimeout(r, 1600));
+      await wait(1400);
 
       appendMessage('ai', '【👔 C社 採用担当（面接官）】\n「さっそくですが、カフェのアルバイトで新人離職率を下げるマニュアルを作成された経験について伺いました。\n\n弊社は現場裁量を重視する文化ですが、その経験を、弊社の環境でどのように活かせると思いますか？」');
 
-      await new Promise(r => setTimeout(r, 1000));
+      await wait(900);
 
       const chatArea = document.getElementById('chatScrollArea');
       const choiceWrapper = document.createElement('div');
@@ -1366,21 +1357,29 @@
       choiceWrapper.id = 'mockInterviewChoices';
 
       const choices = [
-        { label: '💡 弱み反転回答（推奨・発言根拠連動）', text: '前回の面接では形式的な理念共感にとどまってしまいましたが、カフェの現場で学んだのは「マニュアルを起点にして、一人ひとりの声を聞きながら柔軟に改善し続けること」の重要性でした。現場裁量を重視する御社であれば、この「現場に寄り添いながら仕組みを育てる力」をダイレクトに活かせると考えています。', isPrimary: true },
-        { label: '📋 標準回答', text: 'カフェで新人教育マニュアルを作成し、離職率を下げた経験があります。この経験を御社でも活かし、チームの成長に貢献したいと考えています。', isPrimary: false }
+        {
+          label: '💡 弱み反転回答（推奨）',
+          text: '前回の面接では形式的な理念共感にとどまってしまいましたが、カフェの現場で学んだのは「マニュアルを起点にして、一人ひとりの声を聞きながら柔軟に改善し続けること」の重要性でした。現場裁量を重視する御社であれば、この「現場に寄り添いながら仕組みを育てる力」をダイレクトに活かせると考えています。',
+          isPrimary: true
+        },
+        {
+          label: '📋 標準回答',
+          text: 'カフェで新人教育マニュアルを作成し、離職率を下げた経験があります。この経験を御社でも活かし、チームの成長に貢献したいと考えています。',
+          isPrimary: false
+        }
       ];
 
       choices.forEach((choice, idx) => {
-        const btn = document.createElement('button');
-        btn.className = choice.isPrimary
+        const cBtn = document.createElement('button');
+        cBtn.className = choice.isPrimary
           ? 'w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-900 font-bold text-xs shadow-md transition active:scale-95 text-left'
           : 'w-full py-2.5 px-4 rounded-xl bg-white/80 text-slate-700 font-bold text-xs border border-slate-200 shadow-xs transition active:scale-95 text-left';
-        btn.innerHTML = `<span class="block font-extrabold mb-1">${choice.label}</span><span class="block text-[10.5px] font-normal leading-relaxed">${choice.text.substring(0, 60)}…</span>`;
-        btn.onclick = () => {
+        cBtn.innerHTML = `<span class="block font-extrabold mb-1">${choice.label}</span><span class="block text-[10.5px] font-normal leading-relaxed">${choice.text.substring(0, 60)}…</span>`;
+        cBtn.onclick = () => {
           choiceWrapper.remove();
           handleMockAnswer(choice, idx);
         };
-        choiceWrapper.appendChild(btn);
+        choiceWrapper.appendChild(cBtn);
       });
 
       chatArea.appendChild(choiceWrapper);
@@ -1389,7 +1388,7 @@
 
     async function handleMockAnswer(choice, idx) {
       appendMessage('user', choice.text);
-      await new Promise(r => setTimeout(r, 1400));
+      await wait(1200);
 
       if (idx === 0) {
         appendMessage('ai', '【👔 C社 採用担当（面接官）】\n「なるほど、"マニュアルを起点にして現場に寄り添い改善し続ける"という視点、非常に素晴らしいですね。\n\n形式的な理念の暗唱ではなく、実際の現場行動と結びついていて説得力があります。ぜひ次の選考でも詳しくお話を聞かせてください。」');
@@ -1397,7 +1396,7 @@
         appendMessage('ai', '【👔 C社 採用担当（面接官）】\n「ありがとうございます。マニュアル作成の経験は素晴らしいですね。\n\nもう少し具体的に、現場でどんな壁にぶつかり、どう寄り添って乗り越えたのか聞かせていただけますか？」');
       }
 
-      await new Promise(r => setTimeout(r, 1000));
+      await wait(900);
       renderInterviewFeedbackCard(idx);
     }
 
@@ -1409,9 +1408,9 @@
       const score = answerIdx === 0 ? 98 : 72;
       const scoreColor = answerIdx === 0 ? 'text-yellow-300' : 'text-orange-300';
       const evaluation = answerIdx === 0
-        ? `<li><strong>前回の敗因「形式的な理念回答」</strong>を見事に<span class="text-yellow-300">「現場寄り添い型の泥臭い具体回答」</span>へ反転できています！</li>
+        ? `<li><strong>前回の詰まり「形式的な理念回答」</strong>を見事に<span class="text-yellow-300">「現場寄り添い型の具体的な回答」</span>へ反転できています！</li>
            <li>カフェでのマニュアル改善経験を、C社の「現場裁量カルチャー」と自然に紐づけています。</li>
-           <li>明後日のB社面接でもこの構成を使えば、理念質問で詰まる心配はありません！</li>`
+           <li>今後の新たな選考やおすすめ企業C社でもこの構成を使えば、理念質問で詰まる心配はありません！</li>`
         : `<li>エピソードの提示はできていますが、<strong>「具体的な困難と泥臭い乗り越え方」</strong>が不足しています。</li>
            <li>前回の反省点である「形式的な回答」からの脱却がまだ十分ではありません。</li>
            <li>次回はカフェでの新人教育の生々しい葛藤を1行入れると格段に良くなります。</li>`;
@@ -1420,7 +1419,7 @@
         <div class="flex items-center justify-between border-b border-purple-400/40 pb-2">
           <div class="flex items-center space-x-1.5 font-extrabold text-xs text-yellow-200">
             <span class="text-sm">📊</span>
-            <span>面接シミュレーション 重点フィードバック（根拠紐づけ）</span>
+            <span>面接シミュレーション フィードバック</span>
           </div>
           <span class="text-[9px] font-bold bg-yellow-400 text-slate-900 px-2 py-0.5 rounded-full">講評カード</span>
         </div>
@@ -1438,8 +1437,12 @@
         </div>
 
         <div class="text-center text-[10px] text-purple-200 pt-1">
-          ${answerIdx === 0 ? '🎉 前回の失敗を完全克服！明後日のB社面接にも自信を持って臨もう！' : '💪 もう一度弱み反転回答にチャレンジしてみよう！'}
+          ${answerIdx === 0 ? '🎉 前回の失敗を完全克服！ゼロからのリスタートに自信を持とう！' : '💪 もう一度弱み反転回答にチャレンジしてみよう！'}
         </div>
+
+        <button onclick="completeRoleplay()" class="w-full py-2 px-3 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs border border-white/30 transition active:scale-95 text-center">
+          ✨ ここでロールプレイを終了する
+        </button>
       `;
 
       chatArea.appendChild(card);
@@ -1447,7 +1450,7 @@
     }
 
     /* ───────────────────────────────────────────────────────────────────────
-     * JOB DETAIL MODAL
+     * 12. JOB DETAIL MODAL
      * ─────────────────────────────────────────────────────────────────────── */
     function showJobDetailModal() {
       const existing = document.getElementById('jobDetailModal');
@@ -1496,7 +1499,7 @@
               <div class="font-bold text-slate-700 text-xs mb-1">選考スケジュール</div>
               <div class="text-xs leading-relaxed">
                 <div>📄 特別選考パス：書類選考免除</div>
-                <div>🎤 一次面接：明後日のB社終了後、来週中に調整可能</div>
+                <div>🎤 面接調整：持ち駒ゼロからでも安心。来週中に一次面接へ直行可能</div>
               </div>
             </div>
           </div>
